@@ -1,0 +1,20 @@
+---
+/**
+ * Botón-link para las páginas de contenido: "Ingresá a COMPR.AR", "Descargá la escala".
+ * Es un <a> con forma de botón (navega, no ejecuta una acción): por eso no es un <button>.
+ * Usa Enlace, así los PDFs y los sitios externos abren en pestaña nueva con aviso.
+ *
+ * Uso en MDX: <Boton href="https://comprar.gob.ar/">Ingresá a COMPR.AR</Boton>
+ */
+import Enlace from '../Enlace.astro';
+
+interface Props {
+	href: string;
+}
+
+const { href } = Astro.props;
+---
+
+<p class="boton-contenido">
+	<Enlace class="boton" href={href}><slot /></Enlace>
+</p>

@@ -1,0 +1,233 @@
+/*
+ * Páginas de contenido (src/content/paginas/*.mdx).
+ * Todo va dentro de .contenido: así el Markdown de las áreas no puede afectar
+ * el resto del sitio (menú, pie) aunque use cualquier etiqueta.
+ */
+
+.contenido {
+	max-width: 46rem;
+}
+
+.contenido > * + * {
+	margin-top: 1rem;
+}
+
+.contenido h2 {
+	margin-top: 2.25rem;
+	padding-bottom: 0.3rem;
+	border-bottom: 2px solid var(--borde-suave);
+}
+
+.contenido h3 {
+	margin-top: 1.75rem;
+}
+
+.contenido :is(h2, h3) + * {
+	margin-top: 0.75rem;
+}
+
+.contenido ul,
+.contenido ol {
+	padding-left: 1.4rem;
+}
+
+.contenido li + li {
+	margin-top: 0.35rem;
+}
+
+.contenido .fuente {
+	font-size: 0.9rem;
+	color: var(--texto-suave);
+}
+
+/* Imágenes: organigrama, mapa de sedes, croquis. Nunca más anchas que la pantalla */
+.contenido img {
+	display: block;
+	max-width: 100%;
+	height: auto;
+	border: 1px solid var(--borde-suave);
+	border-radius: var(--radio);
+}
+
+/* Tablas (autoridades, declaraciones juradas): en celular se desplazan dentro de
+   su propio recuadro y la página no se corre de costado. */
+.contenido .tabla {
+	overflow-x: auto;
+	max-width: 100%;
+}
+
+.contenido .tabla:focus-visible {
+	outline: 2px solid var(--azul);
+}
+
+.contenido table {
+	width: 100%;
+	border-collapse: collapse;
+	font-size: 0.95rem;
+}
+
+.contenido th,
+.contenido td {
+	text-align: left;
+	vertical-align: top;
+	padding: 0.55rem 0.7rem;
+	border-bottom: 1px solid var(--borde);
+}
+
+.contenido th {
+	background: var(--fondo-alterno);
+	color: var(--texto-titulo);
+	font-weight: 600;
+}
+
+/* Las tablas anchas pueden salir del ancho de lectura */
+.contenido--ancho {
+	max-width: none;
+}
+
+/* --- Botón ---------------------------------------------------------------- */
+.boton-contenido .boton {
+	display: inline-block;
+	font-weight: 600;
+	text-decoration: none;
+	border-radius: var(--radio);
+	padding: 0.65rem 1.3rem;
+	min-height: 2.75rem;
+	background: var(--azul);
+	color: #fff;
+	border: 2px solid var(--azul);
+}
+
+.boton-contenido .boton:hover {
+	background: var(--azul-oscuro);
+	border-color: var(--azul-oscuro);
+	color: #fff;
+}
+
+.boton-contenido .boton:focus-visible {
+	outline: 3px solid var(--azul-oscuro);
+	outline-offset: 2px;
+}
+
+/* --- Alerta (nota destacada) ---------------------------------------------- */
+.alerta {
+	background: #eef4fa;
+	border-left: 4px solid var(--azul);
+	border-radius: 0 var(--radio) var(--radio) 0;
+	padding: 1rem 1.2rem;
+}
+
+.alerta > * + * {
+	margin-top: 0.6rem;
+}
+
+.alerta p {
+	margin: 0;
+}
+
+/* --- Desplegable ---------------------------------------------------------- */
+.desplegable {
+	border: 1px solid var(--borde);
+	border-radius: var(--radio);
+}
+
+.desplegable > summary {
+	cursor: pointer;
+	padding: 0.75rem 1rem;
+	font-weight: 600;
+	color: var(--azul);
+}
+
+.desplegable > summary:hover {
+	background: var(--fondo-alterno);
+}
+
+.desplegable[open] > summary {
+	border-bottom: 1px solid var(--borde);
+}
+
+.desplegable__contenido {
+	padding: 0.5rem 1.2rem 1rem;
+}
+
+.desplegable__contenido > * + * {
+	margin-top: 0.75rem;
+}
+
+/* --- Parte pendiente ------------------------------------------------------ */
+.en-proceso {
+	background: var(--fondo-alterno);
+	border-left: 4px solid var(--bordo);
+	border-radius: 0 var(--radio) var(--radio) 0;
+	padding: 0.6rem 1rem;
+	font-size: 0.95rem;
+}
+
+/* --- Fecha de la información, al pie de la página ------------------------- */
+.contenido__fecha {
+	margin-top: 2.5rem;
+	padding-top: 0.75rem;
+	border-top: 1px solid var(--borde-suave);
+	font-size: 0.9rem;
+	color: var(--texto-suave);
+}
+
+.contenido .numero {
+	font-variant-numeric: tabular-nums;
+	white-space: nowrap;
+}
+
+.tabla__pendiente {
+	font-size: 0.9rem;
+	color: var(--texto-suave);
+	font-style: italic;
+}
+
+/* La tabla de autoridades necesita más ancho que el texto */
+.contenido:has(.tabla) {
+	max-width: 62rem;
+}
+
+/* --- Conducción (Rectora y Vicerrector) ----------------------------------- */
+.conduccion {
+	list-style: none;
+	padding: 0 !important;
+	display: grid;
+	gap: 1.25rem;
+	grid-template-columns: repeat(auto-fit, minmax(17rem, 1fr));
+}
+
+.conduccion__persona {
+	display: flex;
+	gap: 1rem;
+	align-items: flex-start;
+	margin: 0 !important;
+}
+
+.conduccion__foto {
+	width: 6rem;
+	height: auto;
+	border-radius: var(--radio);
+	border: 0;
+}
+
+.conduccion p {
+	margin: 0;
+}
+
+.conduccion__cargo {
+	font-size: 0.85rem;
+	text-transform: uppercase;
+	letter-spacing: 0.04em;
+	color: var(--texto-suave);
+}
+
+.conduccion__nombre {
+	font-weight: 600;
+	color: var(--texto-titulo);
+	font-size: 1.1rem;
+}
+
+.conduccion__dato {
+	font-size: 0.92rem;
+}

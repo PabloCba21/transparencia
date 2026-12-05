@@ -5,6 +5,7 @@
  */
 import { hijasDe, type Seccion } from '../data/secciones';
 import { contenidoDeSeccion } from '../lib/documentos';
+import { paginaDe } from '../lib/paginas';
 import { formatearFechaCorta } from '../lib/fechas';
 
 interface Props {
@@ -21,6 +22,7 @@ const tarjetas = await Promise.all(
 	secciones.map(async (seccion) => ({
 		seccion,
 		contenido: await contenidoDeSeccion(seccion.slug),
+		pagina: await paginaDe(seccion.slug),
 		hijas: hijasDe(seccion),
 	})),
 );
@@ -28,7 +30,7 @@ const tarjetas = await Promise.all(
 
 <ul class="grilla">
 	{
-		tarjetas.map(({ seccion, contenido, hijas }) => (
+		tarjetas.map(({ seccion, contenido, pagina, hijas }) => (
 			<li class="tarjeta">
 				<Titulo>
 					<a href={`/${seccion.slug}/`}>{seccion.titulo}</a>
@@ -48,7 +50,15 @@ const tarjetas = await Promise.all(
 				)}
 				{/* Estado de la sección: la persona sabe si vale la pena entrar antes de hacer clic */}
 				<p class="tarjeta__estado">
-					{contenido.documentos.length === 0 ? (
+					{pagina && !pagina.data.actualizado ? (
+						<>Información disponible</>
+					) : pagina?.data.actualizado ? (
+						// Con texto propio, la fecha que importa es la de la información
+						<>
+							Información actualizada al{' '}
+							<time datetime={pagina.data.actualizado}>{formatearFechaCorta(pagina.data.actualizado)}</time>
+						</>
+					) : contenido.documentos.length === 0 ? (
 						// Una sección con contenido propio (texto, formulario) no está
 						// "en proceso": lo que no tiene es lista de documentos.
 						seccion.contenidoPropio ? (

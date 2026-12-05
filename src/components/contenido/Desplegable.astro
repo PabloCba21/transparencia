@@ -1,0 +1,24 @@
+---
+/**
+ * Texto largo que se muestra a pedido ("Consultá nuestros fines").
+ * <details> nativo: funciona con teclado y lector de pantalla sin JavaScript, y
+ * el buscador (Pagefind) igual indexa el texto que está adentro.
+ *
+ * Uso en MDX:
+ *   <Desplegable titulo="Consultá nuestros fines">
+ *   …texto en Markdown…
+ *   </Desplegable>
+ */
+interface Props {
+	titulo: string;
+}
+
+const { titulo } = Astro.props;
+---
+
+<details class="desplegable">
+	<summary>{titulo}</summary>
+	<div class="desplegable__contenido">
+		<slot />
+	</div>
+</details>

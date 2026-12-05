@@ -11,6 +11,9 @@ import Base from '../layouts/Base.astro';
 import Migas from '../components/Migas.astro';
 import TarjetasSecciones from '../components/TarjetasSecciones.astro';
 import { bloques, seccionesPorBloque, type Bloque } from '../data/secciones';
+import { renderizarPagina } from '../lib/paginas';
+import { componentesDeContenido } from '../components/contenido/componentes';
+import '../styles/contenido.css';
 
 export function getStaticPaths() {
 	return bloques.map((bloque) => ({ params: { bloque: bloque.slug }, props: { bloque } }));
@@ -22,18 +25,29 @@ interface Props {
 
 const { bloque } = Astro.props;
 const { secciones } = seccionesPorBloque().find((grupo) => grupo.bloque.id === bloque.id)!;
+// Texto de presentación (TA.01 Portada, TP.00 Carátula), si ya está cargado
+const pagina = await renderizarPagina(bloque.slug);
 ---
 
 <Base titulo={bloque.titulo} descripcion={bloque.descripcion} slugActivo={bloque.slug}>
 	<Migas camino={[{ titulo: 'Inicio', href: '/' }]} actual={bloque.titulo} />
 
-	<div class="texto-lectura">
-		<h1>{bloque.titulo}</h1>
-		<p>{bloque.descripcion}</p>
-	</div>
+	{
+		pagina ? (
+			<div class="contenido">
+				<h1>{bloque.titulo}</h1>
+				<pagina.Content components={componentesDeContenido} />
+			</div>
+		) : (
+			<div class="texto-lectura">
+				<h1>{bloque.titulo}</h1>
+				<p>{bloque.descripcion}</p>
+			</div>
+		)
+	}
 
-	<section aria-labelledby="secciones-del-bloque">
-		<h2 id="secciones-del-bloque" class="solo-lectores">Secciones</h2>
+	<section class="secciones-del-bloque" aria-labelledby="secciones-del-bloque">
+		<h2 id="secciones-del-bloque">Secciones de {bloque.titulo}</h2>
 		<TarjetasSecciones secciones={secciones} />
 	</section>
 </Base>
@@ -41,5 +55,13 @@ const { secciones } = seccionesPorBloque().find((grupo) => grupo.bloque.id === b
 <style>
 	.texto-lectura {
 		margin-bottom: 2rem;
+	}
+
+	.secciones-del-bloque {
+		margin-top: 2.5rem;
+	}
+
+	.secciones-del-bloque h2 {
+		margin-bottom: 1.25rem;
 	}
 </style>

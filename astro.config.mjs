@@ -1,5 +1,6 @@
 // @ts-check
 import { defineConfig, fontProviders } from 'astro/config';
+import mdx from '@astrojs/mdx';
 import buscador from './src/integrations/buscador';
 
 // Las fuentes viven en este repositorio (src/assets/fonts/), no se descargan de
@@ -14,8 +15,9 @@ const fuenteLocal = fontProviders.local();
 // https://astro.build/config
 export default defineConfig({
 	site: 'https://transparencia.unlar.edu.ar',
-	// Índice de búsqueda generado al final del build (ver src/integrations/buscador.ts)
-	integrations: [buscador()],
+	// mdx: páginas de contenido en Markdown con componentes (src/content/paginas/).
+	// buscador: índice de búsqueda generado al final del build (src/integrations/buscador.ts).
+	integrations: [mdx(), buscador()],
 	// Astro mete dentro del HTML los scripts chicos, y la CSP de Nginx
 	// (`script-src 'self'`) bloquea todo script inline. Con 0 siempre van a un
 	// archivo aparte en /_astro/.

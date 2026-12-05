@@ -1,0 +1,15 @@
+---
+/**
+ * Parte de una sección que el área todavía no entregó: "Escala de autoridades",
+ * "Plan de Gestión 2026". Muestra la leyenda acordada con Legal y Técnica en
+ * el lugar exacto donde va a ir la información.
+ *
+ * Uso en MDX: <EnProceso>Escala salarial de autoridades</EnProceso>
+ * Sin texto adentro, muestra solo la leyenda.
+ */
+const tieneTexto = Astro.slots.has('default');
+---
+
+<p class="en-proceso">
+	{tieneTexto && (<><strong><slot /></strong>: </>)}en proceso de actualización.
+</p>

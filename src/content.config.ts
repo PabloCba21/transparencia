@@ -72,4 +72,20 @@ const documentos = defineCollection({
 	}),
 });
 
-export const collections = { documentos };
+/**
+ * Texto de cada sección: src/content/paginas/<slug>.mdx. Es Markdown con unos
+ * pocos componentes (Boton, Alerta, Desplegable, EnProceso), para que el equipo
+ * actualice el contenido sin tocar el diseño. Guía: docs/cargar-paginas.md
+ */
+const paginas = defineCollection({
+	loader: glob({ pattern: '*.mdx', base: './src/content/paginas' }),
+	schema: z.object({
+		/**
+		 * Fecha de la información, la que figura en el documento que entregó el área.
+		 * Opcional: si el área no la indicó, no se muestra ninguna (nunca inventarla).
+		 */
+		actualizado: fecha.optional(),
+	}),
+});
+
+export const collections = { documentos, paginas };

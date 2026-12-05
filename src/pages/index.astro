@@ -3,6 +3,7 @@ import Base from '../layouts/Base.astro';
 import TarjetasSecciones from '../components/TarjetasSecciones.astro';
 import { secciones, seccionesPorBloque, erroresDeEstructura } from '../data/secciones';
 import { validarArchivosDeSecciones } from '../lib/documentos';
+import { validarPaginas } from '../lib/paginas';
 
 // Validaciones de build: una estructura incoherente o un YAML huérfano frenan la publicación
 const errores = erroresDeEstructura(secciones);
@@ -10,6 +11,7 @@ if (errores.length > 0) {
 	throw new Error(`La estructura de src/data/secciones.ts tiene errores:\n- ${errores.join('\n- ')}`);
 }
 await validarArchivosDeSecciones();
+await validarPaginas();
 
 const grupos = seccionesPorBloque();
 

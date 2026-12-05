@@ -1,0 +1,71 @@
+---
+/**
+ * TA.04: conducción (con foto) y tabla de autoridades con su resolución de designación.
+ * Los datos salen de src/data/autoridades.ts, la misma lista que usa DeclaracionesJuradas.
+ *
+ * Uso en MDX: <Autoridades />
+ */
+import { Image } from 'astro:assets';
+import Enlace from '../Enlace.astro';
+import { autoridades, conduccion } from '../../data/autoridades';
+import fotoRectora from '../../assets/autoridades/rectora.jpg';
+import fotoVicerrector from '../../assets/autoridades/vicerrector.jpg';
+
+const fotos = [fotoRectora, fotoVicerrector];
+---
+
+<ul class="conduccion">
+	{
+		conduccion.map((persona, i) => (
+			<li class="conduccion__persona">
+				{/* alt vacío: el nombre ya está escrito al lado, la foto no agrega información */}
+				<Image src={fotos[i]} alt="" width={120} height={150} class="conduccion__foto" />
+				<div>
+					<p class="conduccion__cargo">{persona.cargo}</p>
+					<p class="conduccion__nombre">{persona.nombre}</p>
+					<p class="conduccion__dato">DNI {persona.dni}</p>
+					{persona.designacion && (
+						<p class="conduccion__dato">
+							Designación: <Enlace href={persona.designacion.archivo}>{persona.designacion.titulo}</Enlace>
+						</p>
+					)}
+				</div>
+			</li>
+		))
+	}
+</ul>
+
+<h2>Decanos y autoridades superiores</h2>
+
+{/* tabindex: la tabla se desplaza de costado en celular y así se puede mover con el teclado */}
+<div class="tabla" tabindex="0" role="region" aria-labelledby="tabla-autoridades">
+	<table>
+		<caption id="tabla-autoridades" class="solo-lectores">Decanos y autoridades superiores con su resolución de designación</caption>
+		<thead>
+			<tr>
+				<th scope="col">Cargo</th>
+				<th scope="col">Apellido y nombre</th>
+				<th scope="col">DNI</th>
+				<th scope="col">Resolución de designación</th>
+			</tr>
+		</thead>
+		<tbody>
+			{
+				autoridades.map((a) => (
+					<tr>
+						<td>{a.cargo}</td>
+						<td>{a.nombre}</td>
+						<td class="numero">{a.dni}</td>
+						<td>
+							{a.designacion ? (
+								<Enlace href={a.designacion.archivo}>{a.designacion.titulo}</Enlace>
+							) : (
+								<span class="tabla__pendiente">En proceso de actualización</span>
+							)}
+						</td>
+					</tr>
+				))
+			}
+		</tbody>
+	</table>
+</div>

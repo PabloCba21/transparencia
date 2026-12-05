@@ -1,0 +1,13 @@
+---
+/**
+ * Recuadro destacado dentro de una página de contenido.
+ * Es una nota (role="note"), no una alerta de ARIA: role="alert" interrumpe al
+ * lector de pantalla y está pensado para errores que aparecen de golpe.
+ *
+ * Uso en MDX: <Alerta>La Agencia de Acceso a la Información Pública es…</Alerta>
+ */
+---
+
+<div class="alerta" role="note">
+	<slot />
+</div>
