@@ -271,14 +271,172 @@ img {
 
 .menu__movil .menu__lista {
 	flex-direction: column;
-	padding-bottom: 0.5rem;
+	padding-bottom: 0.25rem;
+}
+
+/* Celular: los grupos como subtítulos, todas las secciones a la vista */
+.menu__bloque-titulo {
+	margin: 0.6rem 0 0;
+	padding: 0.25rem 0.7rem;
+	color: #fff;
+	font-family: var(--tipo-titulos);
+	font-weight: 700;
+	font-size: 0.85rem;
+	letter-spacing: 0.04em;
+	text-transform: uppercase;
+	border-top: 1px solid rgba(255, 255, 255, 0.3);
+}
+
+.menu__movil .menu__lista a {
+	padding-block: 0.45rem;
 }
 
 .menu__escritorio {
 	display: none;
 }
 
-@media (min-width: 72rem) {
+/* Escritorio: un desplegable por grupo */
+.menu__grupos {
+	list-style: none;
+	margin: 0;
+	padding: 0;
+	display: flex;
+	gap: 0.25rem;
+}
+
+.menu__grupo {
+	position: relative;
+}
+
+.menu__grupo > summary {
+	display: flex;
+	align-items: center;
+	gap: 0.45rem;
+	padding: 0.75rem 0.9rem;
+	color: #fff;
+	font-size: 0.95rem;
+	cursor: pointer;
+	list-style: none;
+	border-bottom: 3px solid transparent;
+}
+
+.menu__grupo > summary::-webkit-details-marker {
+	display: none;
+}
+
+/* Flecha que indica que el grupo se despliega; gira al abrirse */
+.menu__grupo > summary::after {
+	content: '';
+	width: 0.45rem;
+	height: 0.45rem;
+	border-right: 2px solid currentColor;
+	border-bottom: 2px solid currentColor;
+	transform: translateY(-2px) rotate(45deg);
+	transition: transform 0.15s ease;
+}
+
+.menu__grupo[open] > summary::after {
+	transform: translateY(1px) rotate(-135deg);
+}
+
+.menu__grupo > summary:hover,
+.menu__grupo[open] > summary {
+	background: rgba(0, 0, 0, 0.18);
+}
+
+/* El grupo de la página actual queda subrayado, igual que antes la sección */
+.menu__grupo > summary[data-activo] {
+	border-bottom-color: #fff;
+	font-weight: 600;
+}
+
+.menu__panel {
+	position: absolute;
+	top: 100%;
+	left: 0;
+	z-index: 10;
+	width: max-content;
+	max-width: min(40rem, calc(100vw - 2rem));
+	padding: 0.4rem 0;
+	background: var(--fondo);
+	border: 1px solid var(--borde);
+	border-top: 3px solid var(--azul);
+	border-radius: 0 0 var(--radio) var(--radio);
+	box-shadow: 0 6px 18px rgba(0, 0, 0, 0.14);
+}
+
+/* Transparencia Activa tiene 19 entradas: en dos columnas el panel entra en la
+   pantalla sin scroll. `columns` mantiene el orden de lectura (baja por la
+   primera columna y sigue en la segunda), igual que el orden del teclado. */
+.menu__columnas {
+	list-style: none;
+	margin: 0;
+	padding: 0;
+	columns: 2 18rem;
+	column-gap: 0;
+}
+
+.menu__columnas li {
+	break-inside: avoid;
+}
+
+/* Link a la portada del bloque, separado de la lista de secciones */
+.menu__panel .menu__portada {
+	font-weight: 600;
+	border-bottom: 1px solid var(--borde-suave);
+	margin-bottom: 0.3rem;
+}
+
+/* Subsección (TA.02.a): con sangría debajo de su sección madre */
+.menu__panel .menu__sub a,
+.menu__movil .menu__sub a {
+	padding-left: 2rem;
+	font-size: 0.9rem;
+}
+
+/* Link directo de la barra (sin desplegable), con el mismo aspecto que los grupos */
+.menu__directo {
+	display: block;
+	padding: 0.75rem 0.9rem;
+	color: #fff;
+	font-size: 0.95rem;
+	text-decoration: none;
+	border-bottom: 3px solid transparent;
+}
+
+.menu__directo:hover {
+	color: #fff;
+	background: rgba(0, 0, 0, 0.18);
+}
+
+.menu__directo[aria-current='page'] {
+	border-bottom-color: #fff;
+	font-weight: 600;
+}
+
+.menu__panel a {
+	display: block;
+	padding: 0.5rem 1rem;
+	color: var(--azul);
+	text-decoration: none;
+}
+
+.menu__panel a:hover {
+	background: var(--fondo-alterno);
+	text-decoration: underline;
+}
+
+.menu__panel a[aria-current='page'] {
+	font-weight: 600;
+	box-shadow: inset 3px 0 0 var(--azul);
+}
+
+.menu__panel :focus-visible {
+	outline-color: var(--azul);
+}
+
+/* Dos bloques y un link directo entran en un renglón desde 60rem */
+@media (min-width: 60rem) {
 	.menu__movil {
 		display: none;
 	}
@@ -300,12 +458,24 @@ main {
 }
 
 .migas {
-	display: flex;
-	flex-wrap: wrap;
-	gap: 0.4rem;
 	font-size: 0.9rem;
 	color: var(--texto-suave);
 	margin-bottom: 1.25rem;
+}
+
+.migas ol {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.4rem;
+	list-style: none;
+	margin: 0;
+	padding: 0;
+}
+
+/* El separador lo pone el CSS: así el lector de pantalla no lo lee */
+.migas li + li::before {
+	content: '›';
+	margin-right: 0.4rem;
 }
 
 .migas a {
@@ -337,18 +507,18 @@ main {
 	box-shadow: 0 2px 10px rgba(0, 0, 0, 0.09);
 }
 
-.tarjeta h2 {
+.tarjeta :is(h2, h3) {
 	margin-bottom: 0.35rem;
 }
 
-.tarjeta h2 a {
+.tarjeta :is(h2, h3) a {
 	text-decoration: none;
 	color: var(--azul);
 }
 
 /* Toda la tarjeta es clicable, pero el link sigue siendo el título:
    el lector de pantalla anuncia un solo link con el texto correcto. */
-.tarjeta h2 a::after {
+.tarjeta :is(h2, h3) a::after {
 	content: '';
 	position: absolute;
 	inset: 0;

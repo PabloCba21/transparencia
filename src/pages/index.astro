@@ -1,65 +1,50 @@
 ---
 import Base from '../layouts/Base.astro';
-import { secciones } from '../data/secciones';
-import { contenidoDeSeccion, validarArchivosDeSecciones } from '../lib/documentos';
-import { formatearFechaCorta } from '../lib/fechas';
+import TarjetasSecciones from '../components/TarjetasSecciones.astro';
+import { secciones, seccionesPorBloque, erroresDeEstructura } from '../data/secciones';
+import { validarArchivosDeSecciones } from '../lib/documentos';
 
+// Validaciones de build: una estructura incoherente o un YAML huérfano frenan la publicación
+const errores = erroresDeEstructura(secciones);
+if (errores.length > 0) {
+	throw new Error(`La estructura de src/data/secciones.ts tiene errores:\n- ${errores.join('\n- ')}`);
+}
 await validarArchivosDeSecciones();
 
-// Estado de cada sección para mostrarlo en su tarjeta
-const tarjetas = await Promise.all(
-	secciones.map(async (seccion) => ({ seccion, contenido: await contenidoDeSeccion(seccion.slug) })),
-);
+const grupos = seccionesPorBloque();
 
 const descripcion =
-	'Información pública sobre el manejo de fondos de la Universidad Nacional de La Rioja: presupuesto, ejecución, compras, convenios, auditorías y normativa.';
+	'Información pública de la Universidad Nacional de La Rioja, organizada en Transparencia Activa y Transparencia Proactiva según la Ley 27.275.';
 ---
 
 <Base titulo="Inicio" descripcion={descripcion}>
 	<div class="texto-lectura">
-		<h1>Portal de Transparencia</h1>
+		<h1>Portal de Transparencia Institucional</h1>
 		<p>
-			La Universidad Nacional de La Rioja publica en este portal información sobre el manejo de sus
-			fondos, para que cualquier persona pueda consultarla sin necesidad de pedirla.
+			La Universidad Nacional de La Rioja publica en este portal información pública sobre su
+			organización, sus recursos y su gestión, para que cualquier persona pueda consultarla sin
+			necesidad de pedirla.
 		</p>
 		<p>
-			Las secciones se actualizan a medida que las áreas responsables entregan la información. Si lo
-			que buscás no está publicado, podés solicitarlo: en <a href="/acceso-a-la-informacion/"
-				>Acceso a la información pública</a
-			> se explica cómo hacerlo.
+			Si lo que buscás no está publicado, podés pedirlo en <a href="/solicitar-informacion/"
+				>Solicitar información</a
+			>.
 		</p>
 	</div>
 
-	<h2 class="visualmente-oculto" id="secciones">Secciones</h2>
-	<ul class="grilla" aria-labelledby="secciones">
-		{
-			tarjetas.map(({ seccion, contenido }) => (
-				<li class="tarjeta">
-					<h2>
-						<a href={`/${seccion.slug}/`}>{seccion.titulo}</a>
+	{
+		grupos.map(({ bloque, secciones }) => (
+			<section class="bloque" aria-labelledby={`bloque-${bloque.id}`}>
+				<div class="bloque__encabezado">
+					<h2 class="bloque__titulo" id={`bloque-${bloque.id}`}>
+						<a href={`/${bloque.slug}/`}>{bloque.titulo}</a>
 					</h2>
-					<p>{seccion.descripcion}</p>
-					{/* Estado de la sección: la persona sabe si vale la pena entrar antes de hacer clic */}
-					<p class="tarjeta__estado">
-						{contenido.documentos.length === 0 ? (
-							// Una sección con contenido propio (texto, formulario) no está
-							// "en proceso": lo que no tiene es lista de documentos.
-							seccion.contenidoPropio ? (
-								<>Información disponible</>
-							) : (
-								<>En proceso de actualización</>
-							)
-						) : (
-							<>
-								{contenido.documentos.length} {contenido.documentos.length === 1 ? 'documento' : 'documentos'} ·
-								Actualizado el <time datetime={contenido.ultimaActualizacion}>{formatearFechaCorta(contenido.ultimaActualizacion)}</time>
-							</>
-						)}
-					</p>
-				</li>
-			))
-		}
-	</ul>
+					<p class="bloque__descripcion">{bloque.descripcion}</p>
+				</div>
+				<TarjetasSecciones secciones={secciones} />
+			</section>
+		))
+	}
 </Base>
 
 <style>
@@ -67,14 +52,33 @@ const descripcion =
 		margin-bottom: 2.5rem;
 	}
 
-	/* Título que existe para el lector de pantalla pero no se muestra:
-	   le da nombre a la lista de secciones sin repetirlo visualmente. */
-	.visualmente-oculto {
-		position: absolute;
-		width: 1px;
-		height: 1px;
-		overflow: hidden;
-		clip-path: inset(50%);
-		white-space: nowrap;
+	.bloque + .bloque {
+		margin-top: 3rem;
+	}
+
+	/* Separador del bloque: mismo recurso que los años en las listas de documentos */
+	.bloque__encabezado {
+		margin-bottom: 1.25rem;
+		padding-bottom: 0.5rem;
+		border-bottom: 2px solid var(--azul);
+	}
+
+	.bloque__titulo {
+		font-size: 1.6rem;
+		margin: 0;
+	}
+
+	.bloque__titulo a {
+		color: inherit;
+		text-decoration: none;
+	}
+
+	.bloque__titulo a:hover {
+		text-decoration: underline;
+	}
+
+	.bloque__descripcion {
+		margin: 0.35rem 0 0;
+		color: var(--texto-suave);
 	}
 </style>

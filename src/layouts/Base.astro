@@ -15,7 +15,7 @@ interface Props {
 }
 
 const { titulo, descripcion, slugActivo, indexar = true } = Astro.props;
-const tituloCompleto = `${titulo} · Portal de Transparencia · UNLaR`;
+const tituloCompleto = `${titulo} · Portal de Transparencia Institucional · UNLaR`;
 const canonica = new URL(Astro.url.pathname, Astro.site);
 ---
 
@@ -33,7 +33,7 @@ const canonica = new URL(Astro.url.pathname, Astro.site);
 		<meta name="theme-color" content="#1e5b96" />
 
 		<meta property="og:type" content="website" />
-		<meta property="og:site_name" content="Portal de Transparencia · UNLaR" />
+		<meta property="og:site_name" content="Portal de Transparencia Institucional · UNLaR" />
 		<meta property="og:title" content={titulo} />
 		<meta property="og:description" content={descripcion} />
 		<meta property="og:url" content={canonica} />
@@ -56,7 +56,7 @@ const canonica = new URL(Astro.url.pathname, Astro.site);
 						height="742"
 						alt="Universidad Nacional de La Rioja"
 					/>
-					<span class="marca__titulo">Portal de Transparencia</span>
+					<span class="marca__titulo">Portal de Transparencia Institucional</span>
 				</a>
 
 				<!-- Formulario GET común y corriente: funciona sin JavaScript y deja la
@@ -73,10 +73,10 @@ const canonica = new URL(Astro.url.pathname, Astro.site);
 			<div class="contenedor">
 				<details class="menu__movil">
 					<summary>Secciones</summary>
-					<MenuSecciones slugActivo={slugActivo} />
+					<MenuSecciones slugActivo={slugActivo} variante="movil" />
 				</details>
 				<div class="menu__escritorio">
-					<MenuSecciones slugActivo={slugActivo} />
+					<MenuSecciones slugActivo={slugActivo} variante="escritorio" />
 				</div>
 			</div>
 		</nav>
@@ -92,7 +92,7 @@ const canonica = new URL(Astro.url.pathname, Astro.site);
 		<footer class="pie">
 			<div class="contenedor">
 				<p class="pie__titulo">Universidad Nacional de La Rioja</p>
-				<p>Portal de Transparencia</p>
+				<p>Portal de Transparencia Institucional</p>
 				<p>Secretaría General · Subsecretaría de Informática</p>
 				<p>
 					Ciudad Universitaria de la Ciencia y la Técnica · Luis M. de La Fuente S/N · La Rioja,

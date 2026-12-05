@@ -1,0 +1,78 @@
+---
+/**
+ * Grilla de tarjetas de secciones, con el estado de cada una.
+ * La usan la home y las portadas de los bloques.
+ */
+import { hijasDe, type Seccion } from '../data/secciones';
+import { contenidoDeSeccion } from '../lib/documentos';
+import { formatearFechaCorta } from '../lib/fechas';
+
+interface Props {
+	/** Secciones de primer nivel; sus subsecciones se listan dentro de la tarjeta */
+	secciones: Seccion[];
+	/** Nivel del título de cada tarjeta, según lo que haya arriba en la página */
+	nivel?: 2 | 3;
+}
+
+const { secciones, nivel = 3 } = Astro.props;
+const Titulo = nivel === 2 ? 'h2' : 'h3';
+
+const tarjetas = await Promise.all(
+	secciones.map(async (seccion) => ({
+		seccion,
+		contenido: await contenidoDeSeccion(seccion.slug),
+		hijas: hijasDe(seccion),
+	})),
+);
+---
+
+<ul class="grilla">
+	{
+		tarjetas.map(({ seccion, contenido, hijas }) => (
+			<li class="tarjeta">
+				<Titulo>
+					<a href={`/${seccion.slug}/`}>{seccion.titulo}</a>
+				</Titulo>
+				<p>{seccion.descripcion}</p>
+				{/* Las subsecciones son links propios: van por encima del link que cubre la tarjeta */}
+				{hijas.length > 0 && (
+					<p class="tarjeta__hijas">
+						Incluye:{' '}
+						{hijas.map((hija, i) => (
+							<>
+								{i > 0 && ', '}
+								<a href={`/${hija.slug}/`}>{hija.titulo}</a>
+							</>
+						))}
+					</p>
+				)}
+				{/* Estado de la sección: la persona sabe si vale la pena entrar antes de hacer clic */}
+				<p class="tarjeta__estado">
+					{contenido.documentos.length === 0 ? (
+						// Una sección con contenido propio (texto, formulario) no está
+						// "en proceso": lo que no tiene es lista de documentos.
+						seccion.contenidoPropio ? (
+							<>Información disponible</>
+						) : (
+							<>En proceso de actualización</>
+						)
+					) : (
+						<>
+							{contenido.documentos.length} {contenido.documentos.length === 1 ? 'documento' : 'documentos'} ·
+							Actualizado el{' '}
+							<time datetime={contenido.ultimaActualizacion}>{formatearFechaCorta(contenido.ultimaActualizacion)}</time>
+						</>
+					)}
+				</p>
+			</li>
+		))
+	}
+</ul>
+
+<style>
+	.tarjeta__hijas {
+		position: relative;
+		z-index: 1;
+		font-size: 0.95rem;
+	}
+</style>

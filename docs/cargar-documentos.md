@@ -13,18 +13,34 @@ Guía para el equipo de la SSI. No hace falta saber programar: se copia un PDF y
 
 Carpeta: `public/documentos/<sección>/<año del documento>/`
 
-| Sección | Carpeta |
-|---|---|
-| Presupuesto asignado | `presupuesto` |
-| Ejecución presupuestaria | `ejecucion-presupuestaria` |
-| Compras y contrataciones | `compras-y-contrataciones` |
-| Transferencias y subsidios | `transferencias-y-subsidios` |
-| Autoridades y escalas salariales | `autoridades-y-salarios` |
-| Convenios | `convenios` |
-| Informes de auditoría | `auditorias` |
-| Normativa y resoluciones | `normativa` |
-| Indicadores académicos | `indicadores-academicos` |
-| Acceso a la información pública | `acceso-a-la-informacion` |
+La carpeta de cada sección es su `slug` en `src/data/secciones.ts` (también es su dirección: `/presupuesto/`).
+
+| Código | Sección | Carpeta |
+|---|---|---|
+| TA.02 | Misión y servicios a la ciudadanía | `mision-y-servicios` |
+| TA.02.a | Servicios | `servicios` |
+| TA.03 | Participación ciudadana | `participacion-ciudadana` |
+| TA.04 | Autoridades y designaciones | `autoridades-y-designaciones` |
+| TA.05 | Organigrama y personal | `organigrama-y-personal` |
+| TA.06 | Declaraciones juradas | `declaraciones-juradas` |
+| TA.07 | Escalas salariales | `escalas-salariales` |
+| TA.08 | Presupuesto | `presupuesto` |
+| TA.09 | Transferencias | `transferencias` |
+| TA.10 | Compras y contrataciones | `compras-y-contrataciones` |
+| TA.11 | Gestión de la información | `gestion-de-la-informacion` |
+| TA.12 | Actos administrativos | `actos-administrativos` |
+| TA.13 | Auditorías y evaluaciones | `auditorias-y-evaluaciones` |
+| TA.14 | Permisos y concesiones | `permisos-y-concesiones` |
+| TA.15 | Obsequios y viajes | `obsequios-y-viajes` |
+| TA.16 | Acordadas y sentencias | `acordadas-y-sentencias` |
+| TA.17 | Solicitar información | `solicitar-informacion` |
+| TA.18 | Catálogo de datos abiertos | `datos-abiertos` |
+| TP.01 | Informes de gestión | `informes-de-gestion` |
+| TP.02 | Estadísticas | `estadisticas` |
+| TP.03 | Planificación estratégica | `planificacion-estrategica` |
+| TP.04 | Forma de gobierno y autonomía | `gobierno-y-autonomia` |
+| TP.05 | Políticas estratégicas | `politicas-estrategicas` |
+| TP.06 | Políticas de integridad | `politicas-de-integridad` |
 
 Nombre del archivo: **minúsculas, números y guiones**. Sin espacios, tildes, ñ ni mayúsculas, que rompen las direcciones web.
 

@@ -1,25 +1,93 @@
 ---
-import { secciones } from '../data/secciones';
+import { seccionesPorBloque, hijasDe, secciones as todas } from '../data/secciones';
 
 interface Props {
-	/** Slug de la sección que se está viendo, para marcarla en el menú */
+	/** Slug de la página que se está viendo (sección o bloque), para marcarla en el menú */
 	slugActivo?: string;
+	/**
+	 * `escritorio`: un desplegable por bloque (patrón "disclosure navigation" de la W3C).
+	 * `movil`: los dos bloques a la vista, uno debajo del otro, dentro del "Secciones" plegable.
+	 */
+	variante: 'escritorio' | 'movil';
 }
 
-const { slugActivo } = Astro.props;
+const { slugActivo, variante } = Astro.props;
+
+// Cada bloque con sus secciones aplanadas: las subsecciones van justo después de su
+// madre, marcadas para mostrarlas con sangría.
+const grupos = seccionesPorBloque().map(({ bloque, secciones }) => ({
+	bloque,
+	items: secciones.flatMap((seccion) => [
+		{ seccion, sub: false },
+		...hijasDe(seccion).map((hija) => ({ seccion: hija, sub: true })),
+	]),
+	activo:
+		slugActivo === bloque.slug || todas.some((s) => s.bloque === bloque.id && s.slug === slugActivo),
+}));
+
+const actual = (slug: string) => (slug === slugActivo ? 'page' : undefined);
 ---
 
-<ul class="menu__lista">
-	{
-		secciones.map((seccion) => (
+{
+	variante === 'escritorio' ? (
+		<ul class="menu__grupos">
+			{grupos.map(({ bloque, items, activo }) => (
+				<li>
+					{/* name="menu-grupos": el navegador deja abierto uno solo a la vez, sin JavaScript */}
+					<details class="menu__grupo" name="menu-grupos">
+						<summary data-activo={activo ? '' : undefined}>{bloque.titulo}</summary>
+						<div class="menu__panel">
+							<a class="menu__portada" href={`/${bloque.slug}/`} aria-current={actual(bloque.slug)}>
+								Presentación de {bloque.titulo}
+							</a>
+							<ul class="menu__columnas">
+								{items.map(({ seccion, sub }) => (
+									<li class={sub ? 'menu__sub' : undefined}>
+										<a href={`/${seccion.slug}/`} aria-current={actual(seccion.slug)}>
+											{seccion.titulo}
+										</a>
+									</li>
+								))}
+							</ul>
+						</div>
+					</details>
+				</li>
+			))}
+			{/* El trámite que más se busca, a un clic: también está dentro de Activa */}
 			<li>
-				<a
-					href={`/${seccion.slug}/`}
-					aria-current={seccion.slug === slugActivo ? 'page' : undefined}
-				>
-					{seccion.tituloCorto}
+				<a class="menu__directo" href="/solicitar-informacion/" aria-current={actual('solicitar-informacion')}>
+					Solicitar información
 				</a>
 			</li>
-		))
-	}
-</ul>
+		</ul>
+	) : (
+		<div class="menu__bloques">
+			{grupos.map(({ bloque, items }) => (
+				<div class="menu__bloque">
+					<p class="menu__bloque-titulo" id={`menu-movil-${bloque.id}`}>
+						{bloque.titulo}
+					</p>
+					<ul class="menu__lista" aria-labelledby={`menu-movil-${bloque.id}`}>
+						<li>
+							<a href={`/${bloque.slug}/`} aria-current={actual(bloque.slug)}>
+								Presentación
+							</a>
+						</li>
+						{items.map(({ seccion, sub }) => (
+							<li class={sub ? 'menu__sub' : undefined}>
+								<a href={`/${seccion.slug}/`} aria-current={actual(seccion.slug)}>
+									{seccion.titulo}
+								</a>
+							</li>
+						))}
+					</ul>
+				</div>
+			))}
+		</div>
+	)
+}
+
+<script>
+	import { iniciarMenu } from '../scripts/menu';
+	iniciarMenu();
+</script>

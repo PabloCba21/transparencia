@@ -1,0 +1,45 @@
+---
+/**
+ * Portada de cada bloque: /transparencia-activa/ (TA.01) y
+ * /transparencia-proactiva/ (TP.00). Presenta el bloque y lista sus secciones.
+ *
+ * Comparte el patrón /[algo]/ con [seccion].astro: Astro no se confunde porque
+ * cada getStaticPaths devuelve slugs distintos. Si alguna vez coincidieran, el
+ * build avisa que hay dos páginas para la misma URL.
+ */
+import Base from '../layouts/Base.astro';
+import Migas from '../components/Migas.astro';
+import TarjetasSecciones from '../components/TarjetasSecciones.astro';
+import { bloques, seccionesPorBloque, type Bloque } from '../data/secciones';
+
+export function getStaticPaths() {
+	return bloques.map((bloque) => ({ params: { bloque: bloque.slug }, props: { bloque } }));
+}
+
+interface Props {
+	bloque: Bloque;
+}
+
+const { bloque } = Astro.props;
+const { secciones } = seccionesPorBloque().find((grupo) => grupo.bloque.id === bloque.id)!;
+---
+
+<Base titulo={bloque.titulo} descripcion={bloque.descripcion} slugActivo={bloque.slug}>
+	<Migas camino={[{ titulo: 'Inicio', href: '/' }]} actual={bloque.titulo} />
+
+	<div class="texto-lectura">
+		<h1>{bloque.titulo}</h1>
+		<p>{bloque.descripcion}</p>
+	</div>
+
+	<section aria-labelledby="secciones-del-bloque">
+		<h2 id="secciones-del-bloque" class="solo-lectores">Secciones</h2>
+		<TarjetasSecciones secciones={secciones} />
+	</section>
+</Base>
+
+<style>
+	.texto-lectura {
+		margin-bottom: 2rem;
+	}
+</style>

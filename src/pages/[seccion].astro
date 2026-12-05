@@ -1,21 +1,19 @@
 ---
 import Base from '../layouts/Base.astro';
 import ListaDocumentos from '../components/ListaDocumentos.astro';
-import { secciones, type Seccion } from '../data/secciones';
+import Migas from '../components/Migas.astro';
+import TarjetasSecciones from '../components/TarjetasSecciones.astro';
+import { secciones, caminoHasta, hijasDe, type Seccion } from '../data/secciones';
 import { formatearFecha } from '../lib/fechas';
 import { contenidoDeSeccion } from '../lib/documentos';
 
 // Una página estática por sección. Astro llama a esta función en el build y
-// genera /presupuesto/index.html, /convenios/index.html, etc.
+// genera /presupuesto/index.html, /transferencias/index.html, etc.
 export function getStaticPaths() {
 	// Secciones que tienen su propia página en src/pages/ (si no se excluyen,
 	// habría dos páginas para la misma URL). Va acá adentro porque Astro ejecuta
 	// esta función aislada: solo ve lo importado, no las constantes del archivo.
-	const PAGINAS_PROPIAS = new Set([
-		'acceso-a-la-informacion',
-		'autoridades-y-salarios',
-		'mision-institucional',
-	]);
+	const PAGINAS_PROPIAS = new Set(['solicitar-informacion']);
 
 	return secciones
 		.filter((seccion) => !PAGINAS_PROPIAS.has(seccion.slug))
@@ -31,14 +29,11 @@ interface Props {
 
 const { seccion } = Astro.props;
 const { documentos, ultimaActualizacion } = await contenidoDeSeccion(seccion.slug);
+const hijas = hijasDe(seccion);
 ---
 
 <Base titulo={seccion.titulo} descripcion={seccion.descripcion} slugActivo={seccion.slug}>
-	<p class="migas">
-		<a href="/">Inicio</a>
-		<span aria-hidden="true">›</span>
-		<span>{seccion.titulo}</span>
-	</p>
+	<Migas camino={caminoHasta(seccion)} actual={seccion.titulo} />
 
 	<div class="texto-lectura">
 		<h1>{seccion.titulo}</h1>
@@ -50,8 +45,8 @@ const { documentos, ultimaActualizacion } = await contenidoDeSeccion(seccion.slu
 					<strong>Información en proceso de actualización.</strong>
 					<span class="aviso__fecha">
 						Situación al <time datetime={ultimaActualizacion}>{formatearFecha(ultimaActualizacion)}</time>.
-						Mientras tanto, podés solicitar la información por la vía prevista en{' '}
-						<a href="/acceso-a-la-informacion/">Acceso a la información pública</a>.
+						Mientras tanto, podés pedir la información en{' '}
+						<a href="/solicitar-informacion/">Solicitar información</a>.
 					</span>
 				</p>
 			) : (
@@ -64,4 +59,19 @@ const { documentos, ultimaActualizacion } = await contenidoDeSeccion(seccion.slu
 	</div>
 
 	<ListaDocumentos documentos={documentos} />
+
+	{
+		hijas.length > 0 && (
+			<section class="subsecciones" aria-labelledby="subsecciones">
+				<h2 id="subsecciones">También en esta sección</h2>
+				<TarjetasSecciones secciones={hijas} />
+			</section>
+		)
+	}
 </Base>
+
+<style>
+	.subsecciones {
+		margin-top: 2.5rem;
+	}
+</style>

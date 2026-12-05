@@ -3,12 +3,13 @@ import Base from '../layouts/Base.astro';
 import FormularioSolicitud from '../components/FormularioSolicitud.astro';
 import ListaDocumentos from '../components/ListaDocumentos.astro';
 import Pendiente from '../components/Pendiente.astro';
-import { secciones } from '../data/secciones';
+import Migas from '../components/Migas.astro';
+import { caminoHasta, seccionPorSlug } from '../data/secciones';
 import { accesoInformacion as datos, datosPendientes } from '../data/acceso-informacion';
 import { contenidoDeSeccion } from '../lib/documentos';
 
-const SLUG = 'acceso-a-la-informacion';
-const seccion = secciones.find((s) => s.slug === SLUG)!;
+const SLUG = 'solicitar-informacion';
+const seccion = seccionPorSlug(SLUG)!;
 const { documentos } = await contenidoDeSeccion(SLUG);
 
 // Nunca publicar datos institucionales inventados: el build de producción falla
@@ -23,11 +24,7 @@ if (import.meta.env.PROD && pendientes.length > 0 && process.env.PERMITIR_PENDIE
 ---
 
 <Base titulo={seccion.titulo} descripcion={seccion.descripcion} slugActivo={SLUG}>
-	<p class="migas">
-		<a href="/">Inicio</a>
-		<span aria-hidden="true">›</span>
-		<span>{seccion.titulo}</span>
-	</p>
+	<Migas camino={caminoHasta(seccion)} actual={seccion.titulo} />
 
 	{
 		pendientes.length > 0 && (

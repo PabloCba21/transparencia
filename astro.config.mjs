@@ -16,6 +16,10 @@ export default defineConfig({
 	site: 'https://transparencia.unlar.edu.ar',
 	// Índice de búsqueda generado al final del build (ver src/integrations/buscador.ts)
 	integrations: [buscador()],
+	// Astro mete dentro del HTML los scripts chicos, y la CSP de Nginx
+	// (`script-src 'self'`) bloquea todo script inline. Con 0 siempre van a un
+	// archivo aparte en /_astro/.
+	vite: { build: { assetsInlineLimit: 0 } },
 	fonts: [
 		{
 			provider: fuenteLocal,

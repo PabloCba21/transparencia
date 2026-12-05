@@ -3,9 +3,15 @@
 # revisado: última vez que se consultó al área si hay información nueva.
 # Mientras la lista esté vacía, la página muestra "Información en proceso de
 # actualización" con esta fecha.
-revisado: 2026-09-14
+revisado: 2026-12-03
 
-documentos: []
+documentos:
+  - titulo: Informe de Nómina de Cargos de Gestión
+    fecha: 2026-09-14
+    publicado: 2026-09-15
+    tipo: Informe
+    archivo: 2026/informe-nomina-cargos-de-gestion.pdf
+    descripcion: Informe elevado por la SAF sobre la nómina de funcionarios, asesores y cargos políticos correspondientes a la gestión
 
 # Ejemplo (el PDF va en public/documentos/<sección>/2026/nombre-del-archivo.pdf):
 #

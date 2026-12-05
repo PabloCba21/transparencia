@@ -1,0 +1,30 @@
+---
+/**
+ * Migas de pan: dónde está la persona dentro de la estructura del portal.
+ * Con dos bloques y una subsección, ya no alcanza con "Inicio › Sección".
+ *
+ * Patrón de la W3C (APG "Breadcrumb"): un <nav> con nombre propio y la página
+ * actual marcada con aria-current, para que el lector de pantalla la anuncie.
+ */
+interface Props {
+	/** Los pasos anteriores a la página actual, empezando por Inicio */
+	camino: Array<{ titulo: string; href: string }>;
+	/** Título de la página actual (va sin link) */
+	actual: string;
+}
+
+const { camino, actual } = Astro.props;
+---
+
+<nav class="migas" aria-label="Ubicación en el portal">
+	<ol>
+		{
+			camino.map((paso) => (
+				<li>
+					<a href={paso.href}>{paso.titulo}</a>
+				</li>
+			))
+		}
+		<li><span aria-current="page">{actual}</span></li>
+	</ol>
+</nav>
