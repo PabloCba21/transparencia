@@ -49,6 +49,41 @@
 	border-radius: var(--radio);
 }
 
+/* --- Imagen ampliable (ImagenAmpliable.astro) ----------------------------- */
+.ampliable {
+	margin: 1.5rem 0;
+}
+
+.ampliable img {
+	cursor: zoom-in;
+}
+
+.ampliable__boton {
+	margin-top: 0.6rem;
+	padding: 0.45rem 0.9rem;
+	font: inherit;
+	font-size: 0.95rem;
+	color: var(--azul);
+	background: #fff;
+	border: 1px solid var(--azul);
+	border-radius: var(--radio);
+	cursor: pointer;
+}
+
+.ampliable__boton:hover {
+	background: var(--fondo-alterno);
+}
+
+/* En pantalla completa el navegador estira la imagen a toda la pantalla
+   manteniendo la proporción. Fondo blanco en lugar del negro por defecto:
+   los gráficos institucionales están pensados sobre blanco. */
+.ampliable img:fullscreen {
+	background: #fff;
+	border: 0;
+	border-radius: 0;
+	cursor: zoom-out;
+}
+
 /* Tablas (autoridades, declaraciones juradas): en celular se desplazan dentro de
    su propio recuadro y la página no se corre de costado. */
 .contenido .tabla {

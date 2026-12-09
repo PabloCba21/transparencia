@@ -10,8 +10,10 @@ import Alerta from './Alerta.astro';
 import Autoridades from './Autoridades.astro';
 import Boton from './Boton.astro';
 import DeclaracionesJuradas from './DeclaracionesJuradas.astro';
+import Descarga from './Descarga.astro';
 import Desplegable from './Desplegable.astro';
 import EnProceso from './EnProceso.astro';
+import ImagenAmpliable from './ImagenAmpliable.astro';
 
 export const componentesDeContenido = {
 	a: Enlace,
@@ -19,6 +21,8 @@ export const componentesDeContenido = {
 	Autoridades,
 	Boton,
 	DeclaracionesJuradas,
+	Descarga,
 	Desplegable,
 	EnProceso,
+	ImagenAmpliable,
 };

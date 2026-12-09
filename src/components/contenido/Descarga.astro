@@ -1,0 +1,30 @@
+---
+/**
+ * Link que descarga un archivo del portal en lugar de abrirlo (imágenes, CSV).
+ *
+ * Mejora progresiva:
+ *   - En todos los navegadores: el atributo `download` hace que se guarde el archivo.
+ *     Si el navegador tiene activado "preguntar dónde guardar", aparece el diálogo.
+ *   - En Chrome y Edge: un script abre siempre el diálogo del sistema para elegir
+ *     la carpeta (File System Access API, src/scripts/guardar-como.ts).
+ *
+ * Es un link y no un botón: sin JavaScript sigue funcionando como descarga común.
+ * Solo para archivos del propio portal (`download` no funciona con otros sitios).
+ *
+ * Uso en MDX: <Descarga href="/documentos/.../organigrama-unlar.png">Descargá el organigrama</Descarga>
+ */
+interface Props {
+	href: string;
+}
+
+const { href } = Astro.props;
+// Nombre que se propone al guardar: el del archivo publicado
+const nombre = href.split('/').pop();
+---
+
+<a href={href} download={nombre} data-guardar-como><slot /></a>
+
+<script>
+	import { iniciarGuardarComo } from '../../scripts/guardar-como';
+	iniciarGuardarComo();
+</script>
