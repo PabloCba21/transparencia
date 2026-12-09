@@ -1,0 +1,129 @@
+---
+/**
+ * TP.02: panel de evolución de indicadores académicos (serie histórica de
+ * estudiantes, ingresantes, reinscriptos y egresados, por sede, departamento o carrera).
+ *
+ * Adaptado del panel que entregó el área (Paneles unlar/academico):
+ *   - los números se calculan en el build desde el dataset de datos abiertos (src/lib/academico.ts);
+ *   - el script va en un archivo propio (src/scripts/panel-academico.ts) por la CSP;
+ *   - comparte estilos con el panel de personal (.panel-datos).
+ *
+ * El gráfico es un <canvas>: los lectores de pantalla no lo leen, por eso tiene
+ * role="img" con una descripción y los mismos valores están en la tabla.
+ *
+ * Uso en MDX: <PanelAcademico csv="/documentos/datos-abiertos/2026/estudiantes-pregrado-y-grado-2015-2025.csv" />
+ */
+import { AMBITOS, INDICADORES, serieAcademica } from '../../lib/academico';
+
+interface Props {
+	/** Ruta pública del dataset de estudiantes */
+	csv: string;
+}
+
+const { csv } = Astro.props;
+const registros = await serieAcademica(csv);
+const anios = [...new Set(registros.map((r) => r.anio))].sort((a, b) => a - b);
+const primero = anios[0];
+const ultimo = anios[anios.length - 1];
+
+// Los datos viajan como JSON (no se ejecuta, así que la CSP no lo bloquea)
+const datos = JSON.stringify(registros).replaceAll('<', '\\u003c');
+---
+
+<section class="panel-datos" aria-label="Panel de evolución de indicadores académicos" data-panel-academico hidden>
+	<p class="panel-datos__subtitulo">Serie histórica {primero}–{ultimo} de pregrado y grado.</p>
+
+	<form class="panel-datos__filtros" aria-label="Filtros del panel académico">
+		<div>
+			<label for="pa-indicador">Indicador</label>
+			<select id="pa-indicador" data-pa-indicador>
+				{INDICADORES.map((nombre, i) => <option value={i}>{nombre}</option>)}
+			</select>
+		</div>
+		<div>
+			<label for="pa-ambito">Ámbito</label>
+			<select id="pa-ambito" data-pa-ambito>
+				{AMBITOS.map((a) => <option value={a}>{a}</option>)}
+			</select>
+		</div>
+		<div>
+			<label for="pa-unidad" data-pa-unidad-etiqueta>Unidad académica</label>
+			<select id="pa-unidad" data-pa-unidad></select>
+		</div>
+		<div class="panel-datos__anios">
+			<div>
+				<label for="pa-desde">Desde</label>
+				<select id="pa-desde" data-pa-desde>{anios.map((a) => <option value={a}>{a}</option>)}</select>
+			</div>
+			<div>
+				<label for="pa-hasta">Hasta</label>
+				<select id="pa-hasta" data-pa-hasta>{anios.map((a) => <option value={a}>{a}</option>)}</select>
+			</div>
+		</div>
+		<button type="button" class="panel-datos__boton" data-pa-restablecer>Restablecer</button>
+	</form>
+
+	<div class="panel-datos__graficos panel-datos__graficos--serie">
+		<section class="panel-datos__grafico" aria-labelledby="pa-serie-titulo">
+			<h3 id="pa-serie-titulo">Serie histórica</h3>
+			<p class="panel-datos__subtitulo" data-pa-serie-detalle aria-live="polite"></p>
+			<div class="panel-datos__lienzo">
+				<canvas
+					data-pa-grafico
+					tabindex="0"
+					role="img"
+					aria-label="Gráfico de la serie anual. Usá las flechas izquierda y derecha para elegir el año. Los valores completos figuran en la tabla de datos."
+				></canvas>
+				<div class="panel-datos__globo" data-pa-globo hidden></div>
+			</div>
+		</section>
+
+		<section class="panel-datos__grafico" aria-labelledby="pa-distribucion-titulo">
+			<div class="panel-datos__encabezado">
+				<div>
+					<h3 id="pa-distribucion-titulo">Distribución anual</h3>
+					<p class="panel-datos__subtitulo" data-pa-distribucion-detalle></p>
+				</div>
+				<div class="panel-datos__anio">
+					<label for="pa-anio">Año</label>
+					<select id="pa-anio" data-pa-anio></select>
+				</div>
+			</div>
+			<p class="panel-datos__subtitulo" data-pa-vacio hidden>Sin registros para los filtros en este año.</p>
+			<ol class="panel-datos__barras" data-pa-barras></ol>
+			<p class="panel-datos__subtitulo" data-pa-mas hidden></p>
+		</section>
+	</div>
+
+	<p class="panel-datos__nota">
+		La Sede La Rioja reúne sus departamentos. Las vistas «Departamento» y «Carrera» consolidan los datos de
+		toda la Universidad; las carreras con más de un plan de estudios se muestran sumadas.
+	</p>
+
+	<details class="desplegable">
+		<summary>Ver los datos de la serie en una tabla</summary>
+		<p class="panel-datos__acciones">
+			<button type="button" class="panel-datos__boton" data-pa-descargar>Descargar esta serie (CSV)</button>
+		</p>
+		<div class="tabla" tabindex="0" role="region" aria-labelledby="pa-tabla-titulo">
+			<table>
+				<caption id="pa-tabla-titulo" class="solo-lectores">Valores anuales de la serie seleccionada</caption>
+				<thead>
+					<tr>
+						<th scope="col">Año</th>
+						<th scope="col" class="numero" data-pa-col-indicador>Valor</th>
+						<th scope="col" class="numero">Variación interanual</th>
+					</tr>
+				</thead>
+				<tbody data-pa-filas></tbody>
+			</table>
+		</div>
+	</details>
+
+	<script type="application/json" is:inline data-pa-datos set:html={datos} />
+</section>
+
+<script>
+	import { iniciarPanelAcademico } from '../../scripts/panel-academico';
+	iniciarPanelAcademico();
+</script>

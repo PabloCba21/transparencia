@@ -14,6 +14,7 @@
  */
 import { readFile } from 'node:fs/promises';
 import path from 'node:path';
+import { leerCsv } from './csv';
 
 export const DESGLOSES = ['Sede', 'Dependencia', 'Modalidad de contratación', 'Categoría', 'Dedicación'] as const;
 export const TODOS = 'Todos';
@@ -25,37 +26,6 @@ export interface Grupo {
 	grupo: string;
 	personas: number;
 	registros: number;
-}
-
-/** CSV con separador `;` o `,` y campos entre comillas (formato de Excel) */
-function leerCsv(texto: string): string[][] {
-	const limpio = texto.replace(/^﻿/, '');
-	const separador = limpio.split(/\r?\n/, 1)[0].includes(';') ? ';' : ',';
-	const filas: string[][] = [];
-	let fila: string[] = [];
-	let celda = '';
-	let entreComillas = false;
-	for (let i = 0; i < limpio.length; i++) {
-		const c = limpio[i];
-		if (c === '"') {
-			if (entreComillas && limpio[i + 1] === '"') {
-				celda += '"';
-				i++;
-			} else entreComillas = !entreComillas;
-		} else if (!entreComillas && (c === separador || c === '\n' || c === '\r')) {
-			fila.push(celda);
-			celda = '';
-			if (c === separador) continue;
-			if (c === '\r' && limpio[i + 1] === '\n') i++;
-			if (fila.some((v) => v.trim())) filas.push(fila);
-			fila = [];
-		} else celda += c;
-	}
-	if (fila.length || celda) {
-		fila.push(celda);
-		if (fila.some((v) => v.trim())) filas.push(fila);
-	}
-	return filas;
 }
 
 /** El listado mezcla "Tiempo Completo" y "Tiempo completo": se unifican */

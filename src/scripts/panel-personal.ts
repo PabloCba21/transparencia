@@ -44,7 +44,7 @@ export function iniciarPanelPersonal(): void {
 				const contenido = document.createElement(filtran ? 'button' : 'div');
 				if (contenido instanceof HTMLButtonElement) {
 					contenido.type = 'button';
-					contenido.className = 'panel-personal__selector';
+					contenido.className = 'panel-datos__selector';
 					contenido.setAttribute('aria-pressed', String(escalafon.value === g.escalafon));
 					contenido.addEventListener('click', () => {
 						escalafon.value = g.escalafon;
@@ -54,7 +54,7 @@ export function iniciarPanelPersonal(): void {
 					});
 				}
 				const fila = document.createElement('div');
-				fila.className = 'panel-personal__barra-texto';
+				fila.className = 'panel-datos__barra-texto';
 				const nombre = document.createElement('span');
 				nombre.textContent = etiqueta(g);
 				const valor = document.createElement('strong');
@@ -63,10 +63,10 @@ export function iniciarPanelPersonal(): void {
 
 				// La barra es decorativa: el número ya está escrito al lado
 				const pista = document.createElement('div');
-				pista.className = 'panel-personal__pista';
+				pista.className = 'panel-datos__pista';
 				pista.setAttribute('aria-hidden', 'true');
 				const relleno = document.createElement('div');
-				relleno.className = 'panel-personal__relleno';
+				relleno.className = 'panel-datos__relleno';
 				relleno.style.width = `${(g[m] / maximo) * 100}%`;
 				pista.append(relleno);
 
@@ -140,7 +140,7 @@ export function iniciarPanelPersonal(): void {
 			['Escalafón', 'Desglose', 'Grupo', m === 'personas' ? 'Personas' : 'Registros'],
 			...visibles.map((g) => [g.escalafon, g.desglose, g.grupo, g[m]]),
 		];
-		const texto = '﻿' + filas.map((f) => f.map(celda).join(';')).join('\r\n');
+		const texto = String.fromCharCode(0xfeff) /* BOM: Excel detecta UTF-8 */ + filas.map((f) => f.map(celda).join(';')).join('\r\n');
 		const url = URL.createObjectURL(new Blob([texto], { type: 'text/csv;charset=utf-8' }));
 		const enlace = document.createElement('a');
 		enlace.href = url;

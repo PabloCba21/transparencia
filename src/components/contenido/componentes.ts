@@ -14,6 +14,7 @@ import Descarga from './Descarga.astro';
 import Desplegable from './Desplegable.astro';
 import EnProceso from './EnProceso.astro';
 import ImagenAmpliable from './ImagenAmpliable.astro';
+import PanelAcademico from './PanelAcademico.astro';
 import PanelPersonal from './PanelPersonal.astro';
 
 export const componentesDeContenido = {
@@ -26,5 +27,6 @@ export const componentesDeContenido = {
 	Desplegable,
 	EnProceso,
 	ImagenAmpliable,
+	PanelAcademico,
 	PanelPersonal,
 };

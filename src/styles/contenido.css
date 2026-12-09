@@ -267,12 +267,12 @@
 	font-size: 0.92rem;
 }
 
-/* --- Panel de personal (PanelPersonal.astro) ------------------------------ */
-.panel-personal {
+/* --- Paneles de datos (PanelPersonal.astro, PanelAcademico.astro) --------- */
+.panel-datos {
 	margin: 1.5rem 0;
 }
 
-.panel-personal__filtros {
+.panel-datos__filtros {
 	display: grid;
 	grid-template-columns: repeat(auto-fit, minmax(11rem, 1fr));
 	align-items: end;
@@ -282,7 +282,7 @@
 	border-radius: var(--radio);
 }
 
-.panel-personal__filtros label {
+.panel-datos__filtros label {
 	display: block;
 	margin-bottom: 0.25rem;
 	font-size: 0.85rem;
@@ -290,7 +290,7 @@
 	color: var(--texto-titulo);
 }
 
-.panel-personal__filtros select {
+.panel-datos__filtros select {
 	width: 100%;
 	min-height: 2.5rem;
 	padding: 0 0.5rem;
@@ -302,7 +302,7 @@
 	border-radius: var(--radio);
 }
 
-.panel-personal__boton {
+.panel-datos__boton {
 	min-height: 2.5rem;
 	padding: 0.45rem 0.9rem;
 	font: inherit;
@@ -314,36 +314,36 @@
 	cursor: pointer;
 }
 
-.panel-personal__boton:hover {
+.panel-datos__boton:hover {
 	background: var(--fondo-alterno);
 }
 
 /* Gráficos: lado a lado en pantallas anchas, uno debajo del otro en celular */
-.panel-personal__graficos {
+.panel-datos__graficos {
 	display: grid;
 	grid-template-columns: repeat(auto-fit, minmax(18rem, 1fr));
 	gap: 1rem;
 	margin-top: 1rem;
 }
 
-.panel-personal__grafico {
+.panel-datos__grafico {
 	padding: 1rem;
 	border: 1px solid var(--borde-suave);
 	border-radius: var(--radio);
 }
 
-.panel-personal__grafico h3 {
+.panel-datos__grafico h3 {
 	margin: 0;
 	font-size: 1.05rem;
 }
 
-.panel-personal__subtitulo {
+.panel-datos__subtitulo {
 	margin: 0.2rem 0 0.75rem;
 	font-size: 0.85rem;
 	color: var(--texto-suave);
 }
 
-.panel-personal__barras {
+.panel-datos__barras {
 	display: grid;
 	gap: 0.55rem;
 	margin: 0 0 0.75rem;
@@ -351,7 +351,7 @@
 	list-style: none;
 }
 
-.panel-personal__barra-texto {
+.panel-datos__barra-texto {
 	display: flex;
 	justify-content: space-between;
 	align-items: baseline;
@@ -360,30 +360,30 @@
 	line-height: 1.3;
 }
 
-.panel-personal__barra-texto span {
+.panel-datos__barra-texto span {
 	overflow-wrap: anywhere;
 }
 
-.panel-personal__barra-texto strong {
+.panel-datos__barra-texto strong {
 	font-variant-numeric: tabular-nums;
 	white-space: nowrap;
 }
 
-.panel-personal__pista {
+.panel-datos__pista {
 	height: 6px;
 	margin-top: 0.25rem;
 	background: var(--borde-suave);
 	border-radius: 3px;
 }
 
-.panel-personal__relleno {
+.panel-datos__relleno {
 	height: 100%;
 	background: var(--azul);
 	border-radius: 3px;
 }
 
 /* Barras del escalafón: son botones que filtran la distribución */
-.panel-personal__selector {
+.panel-datos__selector {
 	display: block;
 	width: 100%;
 	padding: 0.45rem 0.5rem;
@@ -396,20 +396,20 @@
 	cursor: pointer;
 }
 
-.panel-personal__selector:hover {
+.panel-datos__selector:hover {
 	background: var(--fondo-alterno);
 }
 
-.panel-personal__selector[aria-pressed='true'] {
+.panel-datos__selector[aria-pressed='true'] {
 	background: var(--fondo-alterno);
 	border-color: var(--borde);
 }
 
-.panel-personal__selector[aria-pressed='true'] .panel-personal__relleno {
+.panel-datos__selector[aria-pressed='true'] .panel-datos__relleno {
 	background: var(--azul-oscuro);
 }
 
-.panel-personal__nota {
+.panel-datos__nota {
 	margin: 1rem 0;
 	padding: 0.6rem 0.8rem;
 	font-size: 0.9rem;
@@ -418,13 +418,75 @@
 	border-radius: 0 var(--radio) var(--radio) 0;
 }
 
-.panel-personal__acciones {
+.panel-datos__acciones {
 	display: flex;
 	justify-content: flex-end;
 	margin: 0.5rem 0;
 }
 
 /* La tabla del desglose puede ser larga (dependencias): se desplaza adentro */
-.panel-personal .tabla {
+.panel-datos .tabla {
 	max-height: 32rem;
+}
+
+/* Panel académico: el gráfico de línea ocupa más que las barras */
+.panel-datos__graficos--serie {
+	grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr));
+}
+
+.panel-datos__anios {
+	display: grid;
+	grid-template-columns: 1fr 1fr;
+	gap: 0.5rem;
+}
+
+.panel-datos__encabezado {
+	display: flex;
+	justify-content: space-between;
+	align-items: flex-start;
+	gap: 0.5rem;
+}
+
+.panel-datos__anio {
+	flex: 0 0 5.5rem;
+}
+
+.panel-datos__anio label {
+	display: block;
+	font-size: 0.85rem;
+	font-weight: 700;
+}
+
+.panel-datos__anio select {
+	width: 100%;
+	min-height: 2.25rem;
+	font: inherit;
+	border: 1px solid var(--borde);
+	border-radius: var(--radio);
+}
+
+.panel-datos__lienzo {
+	position: relative;
+}
+
+.panel-datos__lienzo canvas {
+	display: block;
+	width: 100%;
+	height: 16.5rem;
+	touch-action: pan-y; /* en celular, el dedo sigue desplazando la página */
+	border-radius: var(--radio);
+}
+
+.panel-datos__globo {
+	position: absolute;
+	top: 0;
+	left: 0;
+	z-index: 1;
+	padding: 0.35rem 0.55rem;
+	font-size: 0.8rem;
+	white-space: nowrap;
+	color: #fff;
+	background: var(--azul-oscuro);
+	border-radius: var(--radio);
+	pointer-events: none;
 }

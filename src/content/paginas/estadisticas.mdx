@@ -1,13 +1,17 @@
 ---
 # TP.02 Estadísticas e indicadores académicos. Documento "TP.02" de Planificación (sin fecha).
-# Los cuadros (incluido el promedio histórico por carrera) se listan desde
+# El panel se calcula en el build desde el dataset de datos abiertos (TA.18,
+# src/lib/academico.ts): al publicar un dataset nuevo, actualizar la ruta acá.
+# Los cuadros (incluido el promedio histórico por carrera 2025) se listan desde
 # src/content/documentos/estadisticas.yaml, debajo de este texto.
-# Pendiente SSI: integrar el panel de indicadores académicos adaptado a la CSP;
-# mientras tanto se enlaza la carpeta de Drive que entregó Planificación.
 ---
 
 ## Indicadores académicos
 
-<Boton href="https://drive.google.com/drive/folders/190ZigFiFTzSWd-ENTWxSgMlV1AyHU3Zm?usp=drive_link">Consultá el panel de evolución de indicadores académicos</Boton>
+### Panel de evolución de indicadores académicos
 
-Debajo se listan los cuadros estadísticos publicados en este portal, entre ellos el promedio histórico por carrera.
+<PanelAcademico csv="/documentos/datos-abiertos/2026/estudiantes-pregrado-y-grado-2015-2025.csv" />
+
+Los datos del panel se pueden descargar completos en el [Catálogo de datos abiertos](/datos-abiertos/).
+
+Debajo se listan los cuadros estadísticos publicados en este portal, entre ellos los promedios históricos por carrera 2025.

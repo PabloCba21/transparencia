@@ -35,8 +35,8 @@ const escalafones = grupos
 const datos = JSON.stringify(grupos).replaceAll('<', '\\u003c');
 ---
 
-<section class="panel-personal" aria-label="Panel del personal de la UNLaR" data-panel-personal hidden>
-	<form class="panel-personal__filtros" aria-label="Filtros del panel de personal">
+<section class="panel-datos" aria-label="Panel del personal de la UNLaR" data-panel-personal hidden>
+	<form class="panel-datos__filtros" aria-label="Filtros del panel de personal">
 		<div>
 			<label for="pp-medida">Medida</label>
 			<select id="pp-medida" data-pp-medida>
@@ -56,30 +56,30 @@ const datos = JSON.stringify(grupos).replaceAll('<', '\\u003c');
 				{DESGLOSES.map((d) => <option value={d}>{d}</option>)}
 			</select>
 		</div>
-		<button type="button" class="panel-personal__boton" data-pp-restablecer>Restablecer</button>
+		<button type="button" class="panel-datos__boton" data-pp-restablecer>Restablecer</button>
 	</form>
 
-	<div class="panel-personal__graficos">
-		<section class="panel-personal__grafico" aria-labelledby="pp-distribucion-titulo">
+	<div class="panel-datos__graficos">
+		<section class="panel-datos__grafico" aria-labelledby="pp-distribucion-titulo">
 			<h3 id="pp-distribucion-titulo" data-pp-distribucion-titulo>Distribución</h3>
-			<p class="panel-personal__subtitulo" data-pp-distribucion-detalle aria-live="polite"></p>
-			<ol class="panel-personal__barras" data-pp-distribucion></ol>
-			<button type="button" class="panel-personal__boton" data-pp-ampliar aria-expanded="false" hidden></button>
+			<p class="panel-datos__subtitulo" data-pp-distribucion-detalle aria-live="polite"></p>
+			<ol class="panel-datos__barras" data-pp-distribucion></ol>
+			<button type="button" class="panel-datos__boton" data-pp-ampliar aria-expanded="false" hidden></button>
 		</section>
 
-		<section class="panel-personal__grafico" aria-labelledby="pp-escalafones-titulo">
+		<section class="panel-datos__grafico" aria-labelledby="pp-escalafones-titulo">
 			<h3 id="pp-escalafones-titulo">Comparación por escalafón</h3>
-			<p class="panel-personal__subtitulo" data-pp-escalafones-detalle></p>
-			<ul class="panel-personal__barras" data-pp-escalafones></ul>
+			<p class="panel-datos__subtitulo" data-pp-escalafones-detalle></p>
+			<ul class="panel-datos__barras" data-pp-escalafones></ul>
 		</section>
 	</div>
 
-	<p class="panel-personal__nota" data-pp-metodo></p>
+	<p class="panel-datos__nota" data-pp-metodo></p>
 
 	<details class="desplegable">
 		<summary>Ver los datos del desglose en una tabla</summary>
-		<p class="panel-personal__acciones">
-			<button type="button" class="panel-personal__boton" data-pp-descargar>Descargar este desglose (CSV)</button>
+		<p class="panel-datos__acciones">
+			<button type="button" class="panel-datos__boton" data-pp-descargar>Descargar este desglose (CSV)</button>
 		</p>
 		<div class="tabla" tabindex="0" role="region" aria-labelledby="pp-tabla-titulo">
 			<table>
