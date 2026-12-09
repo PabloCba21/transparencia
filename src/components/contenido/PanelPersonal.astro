@@ -1,0 +1,104 @@
+---
+/**
+ * TA.05: panel interactivo del personal (distribución por sede, dependencia,
+ * modalidad, categoría y dedicación, filtrable por escalafón).
+ *
+ * Adaptado del panel que entregó el área (Paneles unlar/personal):
+ *   - los números se calculan en el build desde el CSV publicado (src/lib/personal.ts);
+ *   - el script va en un archivo propio (src/scripts/panel-personal.ts) por la CSP;
+ *   - usa los títulos y colores del portal en lugar de su propio encabezado.
+ *
+ * Sin JavaScript el panel no se muestra; el CSV completo sigue disponible en la página.
+ *
+ * Uso en MDX: <PanelPersonal csv="/documentos/organigrama-y-personal/2026/listado-de-personal.csv" />
+ */
+import { DESGLOSES, TODOS, resumirListado } from '../../lib/personal';
+
+interface Props {
+	/** Ruta pública del listado completo */
+	csv: string;
+}
+
+const { csv } = Astro.props;
+const grupos = await resumirListado(csv);
+
+// Escalafones en orden fijo: primero el total y los tres del listado oficial
+const ORDEN = [TODOS, 'Docente', 'No Docente', 'Autoridad superior'];
+const prioridad = (e: string) => (ORDEN.includes(e) ? ORDEN.indexOf(e) : ORDEN.length);
+const escalafones = grupos
+	.filter((g) => g.desglose === 'Total')
+	.map((g) => g.escalafon)
+	.sort((a, b) => prioridad(a) - prioridad(b) || a.localeCompare(b, 'es-AR'));
+
+// Los datos viajan como JSON (no se ejecuta, así que la CSP no lo bloquea).
+// `<` escapado: ningún valor del CSV puede cerrar la etiqueta.
+const datos = JSON.stringify(grupos).replaceAll('<', '\\u003c');
+---
+
+<section class="panel-personal" aria-label="Panel del personal de la UNLaR" data-panel-personal hidden>
+	<form class="panel-personal__filtros" aria-label="Filtros del panel de personal">
+		<div>
+			<label for="pp-medida">Medida</label>
+			<select id="pp-medida" data-pp-medida>
+				<option value="personas">Personas</option>
+				<option value="registros">Registros (cargos)</option>
+			</select>
+		</div>
+		<div>
+			<label for="pp-escalafon">Escalafón</label>
+			<select id="pp-escalafon" data-pp-escalafon>
+				{escalafones.map((e) => <option value={e}>{e === TODOS ? 'Todos los escalafones' : e}</option>)}
+			</select>
+		</div>
+		<div>
+			<label for="pp-desglose">Desglose</label>
+			<select id="pp-desglose" data-pp-desglose>
+				{DESGLOSES.map((d) => <option value={d}>{d}</option>)}
+			</select>
+		</div>
+		<button type="button" class="panel-personal__boton" data-pp-restablecer>Restablecer</button>
+	</form>
+
+	<div class="panel-personal__graficos">
+		<section class="panel-personal__grafico" aria-labelledby="pp-distribucion-titulo">
+			<h3 id="pp-distribucion-titulo" data-pp-distribucion-titulo>Distribución</h3>
+			<p class="panel-personal__subtitulo" data-pp-distribucion-detalle aria-live="polite"></p>
+			<ol class="panel-personal__barras" data-pp-distribucion></ol>
+			<button type="button" class="panel-personal__boton" data-pp-ampliar aria-expanded="false" hidden></button>
+		</section>
+
+		<section class="panel-personal__grafico" aria-labelledby="pp-escalafones-titulo">
+			<h3 id="pp-escalafones-titulo">Comparación por escalafón</h3>
+			<p class="panel-personal__subtitulo" data-pp-escalafones-detalle></p>
+			<ul class="panel-personal__barras" data-pp-escalafones></ul>
+		</section>
+	</div>
+
+	<p class="panel-personal__nota" data-pp-metodo></p>
+
+	<details class="desplegable">
+		<summary>Ver los datos del desglose en una tabla</summary>
+		<p class="panel-personal__acciones">
+			<button type="button" class="panel-personal__boton" data-pp-descargar>Descargar este desglose (CSV)</button>
+		</p>
+		<div class="tabla" tabindex="0" role="region" aria-labelledby="pp-tabla-titulo">
+			<table>
+				<caption id="pp-tabla-titulo" class="solo-lectores">Datos del desglose seleccionado</caption>
+				<thead>
+					<tr>
+						<th scope="col" data-pp-col-grupo>Grupo</th>
+						<th scope="col" class="numero" data-pp-col-valor>Valor</th>
+					</tr>
+				</thead>
+				<tbody data-pp-filas></tbody>
+			</table>
+		</div>
+	</details>
+
+	<script type="application/json" is:inline data-pp-datos set:html={datos} />
+</section>
+
+<script>
+	import { iniciarPanelPersonal } from '../../scripts/panel-personal';
+	iniciarPanelPersonal();
+</script>

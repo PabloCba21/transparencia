@@ -266,3 +266,165 @@
 .conduccion__dato {
 	font-size: 0.92rem;
 }
+
+/* --- Panel de personal (PanelPersonal.astro) ------------------------------ */
+.panel-personal {
+	margin: 1.5rem 0;
+}
+
+.panel-personal__filtros {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(11rem, 1fr));
+	align-items: end;
+	gap: 0.75rem;
+	padding: 1rem;
+	background: var(--fondo-alterno);
+	border-radius: var(--radio);
+}
+
+.panel-personal__filtros label {
+	display: block;
+	margin-bottom: 0.25rem;
+	font-size: 0.85rem;
+	font-weight: 700;
+	color: var(--texto-titulo);
+}
+
+.panel-personal__filtros select {
+	width: 100%;
+	min-height: 2.5rem;
+	padding: 0 0.5rem;
+	font: inherit;
+	font-size: 0.95rem;
+	color: var(--texto);
+	background: #fff;
+	border: 1px solid var(--borde);
+	border-radius: var(--radio);
+}
+
+.panel-personal__boton {
+	min-height: 2.5rem;
+	padding: 0.45rem 0.9rem;
+	font: inherit;
+	font-size: 0.95rem;
+	color: var(--azul);
+	background: #fff;
+	border: 1px solid var(--azul);
+	border-radius: var(--radio);
+	cursor: pointer;
+}
+
+.panel-personal__boton:hover {
+	background: var(--fondo-alterno);
+}
+
+/* Gráficos: lado a lado en pantallas anchas, uno debajo del otro en celular */
+.panel-personal__graficos {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(18rem, 1fr));
+	gap: 1rem;
+	margin-top: 1rem;
+}
+
+.panel-personal__grafico {
+	padding: 1rem;
+	border: 1px solid var(--borde-suave);
+	border-radius: var(--radio);
+}
+
+.panel-personal__grafico h3 {
+	margin: 0;
+	font-size: 1.05rem;
+}
+
+.panel-personal__subtitulo {
+	margin: 0.2rem 0 0.75rem;
+	font-size: 0.85rem;
+	color: var(--texto-suave);
+}
+
+.panel-personal__barras {
+	display: grid;
+	gap: 0.55rem;
+	margin: 0 0 0.75rem;
+	padding: 0;
+	list-style: none;
+}
+
+.panel-personal__barra-texto {
+	display: flex;
+	justify-content: space-between;
+	align-items: baseline;
+	gap: 0.6rem;
+	font-size: 0.85rem;
+	line-height: 1.3;
+}
+
+.panel-personal__barra-texto span {
+	overflow-wrap: anywhere;
+}
+
+.panel-personal__barra-texto strong {
+	font-variant-numeric: tabular-nums;
+	white-space: nowrap;
+}
+
+.panel-personal__pista {
+	height: 6px;
+	margin-top: 0.25rem;
+	background: var(--borde-suave);
+	border-radius: 3px;
+}
+
+.panel-personal__relleno {
+	height: 100%;
+	background: var(--azul);
+	border-radius: 3px;
+}
+
+/* Barras del escalafón: son botones que filtran la distribución */
+.panel-personal__selector {
+	display: block;
+	width: 100%;
+	padding: 0.45rem 0.5rem;
+	font: inherit;
+	color: inherit;
+	text-align: left;
+	background: none;
+	border: 1px solid transparent;
+	border-radius: var(--radio);
+	cursor: pointer;
+}
+
+.panel-personal__selector:hover {
+	background: var(--fondo-alterno);
+}
+
+.panel-personal__selector[aria-pressed='true'] {
+	background: var(--fondo-alterno);
+	border-color: var(--borde);
+}
+
+.panel-personal__selector[aria-pressed='true'] .panel-personal__relleno {
+	background: var(--azul-oscuro);
+}
+
+.panel-personal__nota {
+	margin: 1rem 0;
+	padding: 0.6rem 0.8rem;
+	font-size: 0.9rem;
+	background: var(--fondo-alterno);
+	border-left: 4px solid var(--azul);
+	border-radius: 0 var(--radio) var(--radio) 0;
+}
+
+.panel-personal__acciones {
+	display: flex;
+	justify-content: flex-end;
+	margin: 0.5rem 0;
+}
+
+/* La tabla del desglose puede ser larga (dependencias): se desplaza adentro */
+.panel-personal .tabla {
+	max-height: 32rem;
+}

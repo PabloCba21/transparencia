@@ -22,8 +22,10 @@ La estructura orgánica funcional de la Universidad Nacional de La Rioja se encu
 
 ## Listado de personal
 
-El listado del personal de la UNLaR indica, para cada agente, su escalafón, modalidad de contratación, categoría, dedicación, sede y dependencia. La información se puede descargar en formato abierto (CSV).
+La siguiente aplicación permite la consulta del listado del personal de la UNLaR, discriminando según su tipo de cargo y la Unidad Académica a la cual pertenece. La información se puede descargar en formato abierto (.csv).
 
-- [Descargá el listado de personal (CSV)](/documentos/organigrama-y-personal/2026/listado-de-personal.csv)
+{/* El panel se calcula en el build desde este mismo CSV (src/lib/personal.ts):
+    al reemplazar el listado, alcanza con actualizar la ruta en los dos lugares. */}
+<PanelPersonal csv="/documentos/organigrama-y-personal/2026/listado-de-personal.csv" />
 
-{/* Pendiente SSI: integrar el panel dinámico de personal (Recursos/.../Paneles unlar/personal). */}
+- <Descarga href="/documentos/organigrama-y-personal/2026/listado-de-personal.csv">Descargá el listado completo de personal (CSV)</Descarga>
