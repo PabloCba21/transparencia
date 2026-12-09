@@ -1,14 +1,14 @@
 ---
 /**
  * TA.06: autoridades obligadas y su última DDJJ de cargos.
- * Misma lista que Autoridades (src/data/autoridades.ts).
+ * Misma lista que Autoridades (src/data/autoridades.ts): conducción y luego el resto.
  *
  * Uso en MDX: <DeclaracionesJuradas />
  */
 import Enlace from '../Enlace.astro';
-import { autoridades } from '../../data/autoridades';
+import { autoridades, conduccion } from '../../data/autoridades';
 
-const obligadas = autoridades.filter((a) => a.enListadoDdjj !== false);
+const obligadas = [...conduccion, ...autoridades];
 ---
 
 <div class="tabla" tabindex="0" role="region" aria-labelledby="tabla-ddjj">
