@@ -1,5 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
+import Enlace from '../components/Enlace.astro';
 import { FILTROS } from '../lib/busqueda';
 import '../styles/buscador.css';
 
@@ -32,7 +33,7 @@ import '../styles/buscador.css';
 		<p class="aviso">
 			<strong>El buscador necesita JavaScript.</strong>
 			<span class="aviso__fecha">
-				Podés recorrer los documentos desde las <a href="/">secciones del portal</a>.
+				Podés recorrer los documentos desde las <Enlace href="/">secciones del portal</Enlace>.
 			</span>
 		</p>
 	</noscript>

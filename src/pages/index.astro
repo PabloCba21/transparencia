@@ -1,5 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
+import Enlace from '../components/Enlace.astro';
 import TarjetasSecciones from '../components/TarjetasSecciones.astro';
 import { secciones, seccionesPorBloque, erroresDeEstructura } from '../data/secciones';
 import { validarArchivosDeSecciones } from '../lib/documentos';
@@ -28,9 +29,7 @@ const descripcion =
 			necesidad de pedirla.
 		</p>
 		<p>
-			Si lo que buscás no está publicado, podés pedirlo en <a href="/solicitar-informacion/"
-				>Solicitar información</a
-			>.
+			Si lo que buscás no está publicado, podés pedirlo en <Enlace href="/solicitar-informacion/">Solicitar información</Enlace>.
 		</p>
 	</div>
 

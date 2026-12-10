@@ -1,5 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
+import Enlace from '../components/Enlace.astro';
 import ListaDocumentos from '../components/ListaDocumentos.astro';
 import Migas from '../components/Migas.astro';
 import FechaActualizacion from '../components/FechaActualizacion.astro';
@@ -60,7 +61,7 @@ const hijas = hijasDe(seccion);
 					<span class="aviso__fecha">
 						Situación al <time datetime={ultimaActualizacion}>{formatearFecha(ultimaActualizacion)}</time>.
 						Mientras tanto, podés pedir la información en{' '}
-						<a href="/solicitar-informacion/">Solicitar información</a>.
+						<Enlace href="/solicitar-informacion/">Solicitar información</Enlace>.
 					</span>
 				</p>
 			) : (

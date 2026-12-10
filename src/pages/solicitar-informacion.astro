@@ -1,5 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
+import Enlace from '../components/Enlace.astro';
 import FormularioSolicitud from '../components/FormularioSolicitud.astro';
 import ListaDocumentos from '../components/ListaDocumentos.astro';
 import Pendiente from '../components/Pendiente.astro';
@@ -87,7 +88,7 @@ if (import.meta.env.PROD && pendientes.length > 0 && process.env.PERMITIR_PENDIE
 			<p>{datos.responsable ?? <Pendiente dato="nombre y cargo (art. 30, Ley 27.275)" />}</p>
 
 			<h2 class="lateral__titulo">Antes de pedir</h2>
-			<p>Fijate si ya está publicada en las <a href="/">secciones del portal</a>: la vas a tener en el momento.</p>
+			<p>Fijate si ya está publicada en las <Enlace href="/">secciones del portal</Enlace>: la vas a tener en el momento.</p>
 		</aside>
 	</div>
 
