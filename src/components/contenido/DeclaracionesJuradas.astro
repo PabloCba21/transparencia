@@ -7,6 +7,7 @@
  */
 import Enlace from '../Enlace.astro';
 import { autoridades, conduccion } from '../../data/autoridades';
+import { EN_PREPARACION } from '../../lib/enlaces';
 
 const obligadas = [...conduccion, ...autoridades];
 ---
@@ -32,11 +33,11 @@ const obligadas = [...conduccion, ...autoridades];
 							{a.ddjjCargos ? (
 								<Enlace href={a.ddjjCargos.archivo}>{a.ddjjCargos.titulo}</Enlace>
 							) : (
-								<span class="tabla__pendiente">En proceso de actualización</span>
+								<Enlace href={EN_PREPARACION}>DDJJ de cargos 2026</Enlace>
 							)}
 						</td>
 						<td>
-							<span class="tabla__pendiente">En proceso de actualización</span>
+							<Enlace href={EN_PREPARACION}>DDJJ patrimonial</Enlace>
 						</td>
 					</tr>
 				))

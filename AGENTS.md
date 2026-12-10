@@ -10,7 +10,7 @@ Sitio estático con Astro 7 para https://transparencia.unlar.edu.ar, **en produc
 - **Nunca commitear certificados ni claves** (`.key`, `.crt`, `.pem`, `.ca-bundle`).
 - La identidad visual respeta la de www.unlar.edu.ar: ver [docs/identidad-visual.md](docs/identidad-visual.md).
 - Accesibilidad: WCAG 2.x nivel AA como mínimo.
-- **Pestaña nueva solo para PDFs y links externos** (otros sistemas o sitios). La navegación interna (menú, secciones, migas, logo, buscador) se abre en la misma pestaña. La regla vive en `src/lib/enlaces.ts`: para links con destino variable usar `src/components/Enlace.astro`, que agrega `target`/`rel` y el aviso para lectores de pantalla (WCAG G201); el ícono lo pone el CSS. Decidido por Pablo el 24/11/2026.
+- **Pestaña nueva para todo link del contenido** (texto, tablas, botones, listas de documentos), con aviso para lectores de pantalla (WCAG G201) e ícono puesto por el CSS. La navegación (menú, migas, logo, resultados del buscador) sigue en la misma pestaña salvo PDFs y links externos. La regla vive en `src/lib/enlaces.ts` (ámbitos `contenido` y `navegacion`); en componentes usar `src/components/Enlace.astro`. Decidido por Pablo el 10/12/2026 (reemplaza la regla del 24/11/2026).
 - Textos del sitio en español.
 
 ## Comandos

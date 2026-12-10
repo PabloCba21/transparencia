@@ -214,8 +214,8 @@ function dibujarResultado(datos: DatosResultado): HTMLLIElement {
 	const enlace = elemento('a', 'documento__titulo', meta.title ?? datos.url);
 	enlace.href = datos.url;
 	item.append(enlace);
-	// Misma regla que el componente Enlace.astro (src/lib/enlaces.ts)
-	const nueva = abreEnPestanaNueva(datos.url);
+	// Los resultados son navegación: misma pestaña salvo PDFs y externos (src/lib/enlaces.ts)
+	const nueva = abreEnPestanaNueva(datos.url, 'navegacion');
 	if (nueva) Object.assign(enlace, ATRIBUTOS_PESTANA_NUEVA);
 
 	const esDocumento = Boolean(meta.tipo);

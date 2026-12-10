@@ -9,6 +9,7 @@
  */
 import Base from '../layouts/Base.astro';
 import Migas from '../components/Migas.astro';
+import FechaActualizacion from '../components/FechaActualizacion.astro';
 import TarjetasSecciones from '../components/TarjetasSecciones.astro';
 import { bloques, seccionesPorBloque, type Bloque } from '../data/secciones';
 import { renderizarPagina } from '../lib/paginas';
@@ -37,6 +38,7 @@ const pagina = await renderizarPagina(bloque.slug);
 			<div class="contenido">
 				<h1>{bloque.titulo}</h1>
 				<pagina.Content components={componentesDeContenido} />
+				<FechaActualizacion fecha={pagina.actualizado} />
 			</div>
 		) : (
 			<div class="texto-lectura">

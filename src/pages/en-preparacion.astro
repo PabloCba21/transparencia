@@ -1,0 +1,28 @@
+---
+/**
+ * Destino de los links a información que las áreas todavía no entregaron
+ * (DDJJ patrimoniales, designaciones pendientes, informes de auditoría...).
+ * Pedido por Legal y Técnica: en lugar de un texto suelto en la tabla, un link
+ * igual a sus hermanos que lleve a esta leyenda.
+ *
+ * No entra al buscador ni a los buscadores externos (indexar={false}): es una
+ * página de paso, no tiene información propia.
+ * La ruta está en src/lib/enlaces.ts (EN_PREPARACION).
+ */
+import Base from '../layouts/Base.astro';
+---
+
+<Base
+	titulo="Información en proceso de preparación"
+	descripcion="La información que buscás todavía se está preparando para su publicación."
+	indexar={false}
+>
+	<div class="texto-lectura">
+		<h1>Información en proceso de preparación</h1>
+		<p>
+			El área responsable está preparando esta información para publicarla en el portal. Mientras tanto,
+			podés pedirla en <a href="/solicitar-informacion/">Solicitar información</a> o volver al{' '}
+			<a href="/">inicio del portal</a>.
+		</p>
+	</div>
+</Base>

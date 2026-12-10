@@ -8,6 +8,7 @@
 import { Image } from 'astro:assets';
 import Enlace from '../Enlace.astro';
 import { autoridades, conduccion } from '../../data/autoridades';
+import { EN_PREPARACION } from '../../lib/enlaces';
 import fotoRectora from '../../assets/autoridades/rectora.jpg';
 import fotoVicerrector from '../../assets/autoridades/vicerrector.jpg';
 
@@ -60,7 +61,7 @@ const fotos = [fotoRectora, fotoVicerrector];
 							{a.designacion ? (
 								<Enlace href={a.designacion.archivo}>{a.designacion.titulo}</Enlace>
 							) : (
-								<span class="tabla__pendiente">En proceso de actualización</span>
+								<Enlace href={EN_PREPARACION}>Res. Rectoral de designación</Enlace>
 							)}
 						</td>
 					</tr>

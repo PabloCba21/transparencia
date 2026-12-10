@@ -139,6 +139,20 @@
 	color: #fff;
 }
 
+/* Verde del botón "Ingresá al Portal Nacional de Transparencia" de la AAIP
+   (argentina.gob.ar/aaip/transparencia, btn-success de Poncho): #2e7d33.
+   Texto blanco: contraste ~5,1:1, cumple AA. */
+.boton-contenido .boton--verde {
+	background: #2e7d33;
+	border-color: #2e7d33;
+	border-radius: 30px;
+}
+
+.boton-contenido .boton--verde:hover {
+	background: #1f5a24;
+	border-color: #1f5a24;
+}
+
 .boton-contenido .boton:focus-visible {
 	outline: 3px solid var(--azul-oscuro);
 	outline-offset: 2px;
@@ -199,23 +213,22 @@
 }
 
 /* --- Fecha de la información, al pie de la página ------------------------- */
+/* Resaltada en amarillo (pedido de Legal y Técnica, 10/12/2026).
+   Texto #333 sobre #fff3b0: contraste ~11:1, cumple AA y AAA. */
 .contenido__fecha {
+	display: inline-block;
 	margin-top: 2.5rem;
-	padding-top: 0.75rem;
-	border-top: 1px solid var(--borde-suave);
+	padding: 0.4rem 0.8rem;
+	background: #fff3b0;
+	border-left: 4px solid #e0b000;
+	border-radius: 0 var(--radio) var(--radio) 0;
 	font-size: 0.9rem;
-	color: var(--texto-suave);
+	color: #333;
 }
 
 .contenido .numero {
 	font-variant-numeric: tabular-nums;
 	white-space: nowrap;
-}
-
-.tabla__pendiente {
-	font-size: 0.9rem;
-	color: var(--texto-suave);
-	font-style: italic;
 }
 
 /* La tabla de autoridades necesita más ancho que el texto */

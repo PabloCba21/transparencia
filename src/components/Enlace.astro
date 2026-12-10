@@ -4,8 +4,8 @@
  * y, en ese caso, agrega el aviso para lectores de pantalla. El ícono visible lo
  * pone el CSS a todo link con target="_blank" (global.css).
  *
- * Usalo para cualquier link cuyo destino no sea una página fija del portal:
- * documentos, links externos, contenido que cargan las áreas.
+ * Es el link del CONTENIDO de las páginas: abre siempre en pestaña nueva
+ * (decisión del 10/12/2026). El menú, las migas y el logo usan <a> común.
  */
 import type { HTMLAttributes } from 'astro/types';
 import { abreEnPestanaNueva, ATRIBUTOS_PESTANA_NUEVA, AVISO_PESTANA_NUEVA } from '../lib/enlaces';

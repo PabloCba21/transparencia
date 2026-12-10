@@ -2,6 +2,7 @@
 import Base from '../layouts/Base.astro';
 import ListaDocumentos from '../components/ListaDocumentos.astro';
 import Migas from '../components/Migas.astro';
+import FechaActualizacion from '../components/FechaActualizacion.astro';
 import TarjetasSecciones from '../components/TarjetasSecciones.astro';
 import { secciones, caminoHasta, hijasDe, type Seccion } from '../data/secciones';
 import { formatearFecha } from '../lib/fechas';
@@ -45,11 +46,7 @@ const hijas = hijasDe(seccion);
 			<article class="contenido">
 				<h1>{seccion.titulo}</h1>
 				<pagina.Content components={componentesDeContenido} />
-				{pagina.actualizado && (
-					<p class="contenido__fecha">
-						Información actualizada al <time datetime={pagina.actualizado}>{formatearFecha(pagina.actualizado)}</time>.
-					</p>
-				)}
+				<FechaActualizacion fecha={pagina.actualizado} />
 			</article>
 		) : (
 	<div class="texto-lectura">

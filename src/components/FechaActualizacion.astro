@@ -1,0 +1,23 @@
+---
+/**
+ * "Información actualizada al …" al pie de las páginas con texto propio.
+ * La fecha es MANUAL: el campo `actualizado` del encabezado de cada MDX
+ * (src/content/paginas/). Así refleja cuándo se validó la información, no la
+ * última corrección de un error de tipeo. Se resalta en amarillo (contenido.css).
+ */
+import { formatearFecha } from '../lib/fechas';
+
+interface Props {
+	fecha?: string;
+}
+
+const { fecha } = Astro.props;
+---
+
+{
+	fecha && (
+		<p class="contenido__fecha">
+			Información actualizada al <time datetime={fecha}>{formatearFecha(fecha)}</time>.
+		</p>
+	)
+}
