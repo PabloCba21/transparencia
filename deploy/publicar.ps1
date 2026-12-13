@@ -92,7 +92,10 @@ PAQUETE="/tmp/{PAQUETE}"
 CONSERVAR={CONSERVAR}
 
 mkdir -p "$DESTINO/releases/$RELEASE"
-tar -xzf "$PAQUETE" -C "$DESTINO/releases/$RELEASE"
+# --delay-directory-restore: el tar de Windows guarda algunas carpetas como 555.
+# Sin esta opción, GNU tar les aplica ese permiso al crearlas y después no puede
+# escribir los archivos de adentro ("Cannot open: Permission denied").
+tar --delay-directory-restore -xzf "$PAQUETE" -C "$DESTINO/releases/$RELEASE"
 rm -f "$PAQUETE"
 
 # El tar de Windows guarda permisos 666/777 y deja la raíz en 555 (sin escritura).
